@@ -38,7 +38,7 @@ html,body{background:#F7F1EC;font-family:"Noto Sans TC","PingFang TC",-apple-sys
 .sec-s{font-size:13px;color:#8A7266;margin:-4px 2px 10px;line-height:1.8;}
 .dq-cd{background:#fff;border-radius:16px;padding:17px 16px;box-shadow:0 2px 10px rgba(74,27,12,.05);}
 .dq-sec{font-size:13px;font-weight:700;color:#6E4A3C;margin-bottom:11px;}
-.dq-rule4{height:2px;border-radius:2px;background:linear-gradient(90deg,#C6603A,#6E8B77,#6E8CA8,#C99A4E);margin-top:14px;}
+.dq-rule4{height:2px;border-radius:2px;background:linear-gradient(90deg,#C6603A,#2F7F5E,#6E8CA8,#C99A4E);margin-top:14px;}
 .dq-hero-t{font-size:26px;font-weight:900;line-height:1.4;margin-top:12px;color:#4A1B0C;}
 .dq-hero-t em{font-style:normal;color:#C6603A;}
 .dq-hero-s{font-size:14px;color:#6E4A3C;line-height:1.9;margin-top:10px;}
@@ -90,7 +90,7 @@ html,body{background:#F7F1EC;font-family:"Noto Sans TC","PingFang TC",-apple-sys
 <div class="tb">
   <div class="tb-k"><span>ATPIFIT · FULL REPORT</span><div class="tb-d" id="hd-date"></div></div>
   <div class="tb-r">
-    <svg width="30" height="22" viewBox="-52 -30 104 72" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-36 -22 L36 -22 Q48 -22 48 -10"/><path d="M48 -10 L48 10 Q48 22 36 22"/><path d="M36 22 L-6 22 L-16 36 L-22 22 L-36 22 Q-48 22 -48 10"/><path d="M-48 10 L-48 -10 Q-48 -22 -36 -22"/></g><circle cx="-21" cy="0" r="5" fill="#C6603A" stroke="#fff" stroke-width="1.4"/><circle cx="-7" cy="0" r="5" fill="#6E8B77" stroke="#fff" stroke-width="1.4"/><circle cx="7" cy="0" r="5" fill="#6E8CA8" stroke="#fff" stroke-width="1.4"/><circle cx="21" cy="0" r="5" fill="#C99A4E" stroke="#fff" stroke-width="1.4"/></svg>
+    <svg width="30" height="22" viewBox="-52 -30 104 72" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-36 -22 L36 -22 Q48 -22 48 -10"/><path d="M48 -10 L48 10 Q48 22 36 22"/><path d="M36 22 L-6 22 L-16 36 L-22 22 L-36 22 Q-48 22 -48 10"/><path d="M-48 10 L-48 -10 Q-48 -22 -36 -22"/></g><circle cx="-21" cy="0" r="5" fill="#C6603A" stroke="#fff" stroke-width="1.4"/><circle cx="-7" cy="0" r="5" fill="#2F7F5E" stroke="#fff" stroke-width="1.4"/><circle cx="7" cy="0" r="5" fill="#6E8CA8" stroke="#fff" stroke-width="1.4"/><circle cx="21" cy="0" r="5" fill="#C99A4E" stroke="#fff" stroke-width="1.4"/></svg>
     <div class="tb-n">影響力健身房</div><span class="hall">完整報告</span>
   </div>
   <div class="tb-s">練好溝通，你就有影響力</div>
@@ -223,7 +223,7 @@ if(typeof window.track!=="function"){ window.track=function(){}; window.setTrack
    真相＝productkit 21-品牌色彩系統；index.html 也是這一份。 */
 var DIMS={
   A:{name:"吸引肌肉",desc:"Attract・讓他想靠近",color:"#C6603A",textColor:"#AF5433"},
-  T:{name:"信任肌肉",desc:"Trust・讓他願意說",  color:"#6E8B77",textColor:"#5C7464"},
+  T:{name:"信任肌肉",desc:"Trust・讓他願意說",  color:"#2F7F5E",textColor:"#2D7B5B"},
   P:{name:"專業肌肉",desc:"Professional・讓他要找你",color:"#6E8CA8",textColor:"#54718D"},
   I:{name:"推進肌肉",desc:"Impact・讓他願意動",color:"#C99A4E",textColor:"#8E682B"}
 };
@@ -292,7 +292,7 @@ function render(){
   DORD.forEach(function(k){ scores[k]=pctFromEval(d5[k]); });
   scores.potential=calcPotential(scores).unlocked;
 
-  var c=getCombo(scores), wk=c.wk, sk=c.sk;
+  var c=getCombo(scores,muscleScores), wk=c.wk, sk=c.sk;
   /* sc= 收兩種寫法：索引（0–2，前端好給）或場景名（後端好給——Code.gs 手上只有
      試算表的 targetNeed 字串，不必再維護一份順序對照表，順序改了也不會錯位）。 */
   var sc=qs("sc"), scene=null;
