@@ -505,8 +505,11 @@ applyFontScale_(fontScaleNow_());
       <div id="r-ctx-sym" style="font-size:16px;font-weight:600;color:#4A1B0C;line-height:1.65;margin-bottom:8px;"></div>
       <div id="r-ctx-mis" style="font-size:14.5px;color:#6E4A3C;line-height:1.75;"></div>
     </div>
-    <div style="font-size:14px;color:#6E4A3C;margin-bottom:6px;">練起這塊肌肉，CP 值最高</div>
-    <div id="r-weak-name" style="font-size:17px;font-weight:600;color:#4A1B0C;margin-bottom:6px;"></div>
+    <!-- 2026-11-27：這行從寫死的「練起這塊肌肉，CP 值最高」改成 id，因為下半張卡起改成
+         照年收分跑通／優化兩套（理由見 stageOf 的註解），兩套的小標不一樣。 -->
+    <div id="r-weak-label" style="font-size:14px;color:#6E4A3C;margin-bottom:6px;"></div>
+    <!-- pre-line：兩套文案都在破折號前硬斷行，不讓瀏覽器自己折（優化版會折出孤字「上」）。 -->
+    <div id="r-weak-name" style="font-size:17px;font-weight:600;color:#4A1B0C;margin-bottom:6px;white-space:pre-line;"></div>
     <div id="r-weak-desc" style="font-size:15px;color:#6E4A3C;line-height:1.7;white-space:pre-line;"></div>
     <div style="height:0.5px;background:#E6DAD1;margin:12px 0;"></div>
     <div id="r-weak3-title" style="font-size:14px;color:#6E4A3C;margin-bottom:4px;"></div>
@@ -977,6 +980,21 @@ var CTA_DESC={
   P:"對方喜歡你也信你，但還不確定你是不是真的能解決——這一關過了，他才會指名找你。先練專業。",
   I:"前面都做對了，對方最後還是「我再想想」——差的只是臨門一腳。先練推進，把下一步約出來。"
 };
+/* ── 年收分流：跑通期 vs 優化期（2026-11-27 老師裁「用年收分流兩套文案」）──
+   由來：11/26 身分卡改成「最強兩維＝六種甜蜜路徑」之後，同一頁下半張卡還停在 9 月的
+   「先練最弱那塊」，上下兩套框架當場打架。而《10-ATPI導航手冊》§5 三階段（11/24 老師重訂）
+   寫得很明白：**跑通期的心法是「只走最強兩維那一條，弱項全繞過（別補弱）」**，
+   要到優化期才「用場景矩陣定位這條路徑最缺的第三維，針對補那一格」。
+   拉 189 筆真實引流測驗看年收分布：L1 38%、L2 35%、L3 21%、L4+ 5%——
+   **七成做測驗的人在跑通期**，也就是說這頁一直在叫四分之三的人做跑通期不該做的事。
+
+   ⚠️ 60-120 萬這格橫跨 100 萬門檻，刻意判成**跑通**。門檻是「把一條路跑到年收 100 萬」，
+   落在這格的人還沒確定跨過；而且誤判的代價不對稱——判成優化會叫一個還沒跑通的人去補弱
+   （有害），判成跑通只是保守（走自己最強的兩維不會錯）。
+   ⚠️ 創造期（第三階）這份測驗判不出來：它的訊號是「主路徑天花板到了」不是收入高低。
+   但它的下一步（練第三／第四大肌肉去開新場景）跟優化期同向，所以 L3 以上一律吃優化版。
+   ⚠️ 三階是循環不是階梯（手冊紅字），所以文案不准寫成「你已經畢業了」或「你在第幾關」。 */
+function stageOf(idx){ return (idx>=2)?"opt":"run"; }   /* idx 0,1＝≤120萬 → 跑通；2 以上 → 優化 */
 /* ID_LINE（四句「你一開口，別人就想聽下去」）2026-11-26 退役——身分卡改掛六種甜蜜路徑，
    那一行改用 COMBO_PATH[key].title。SHARE_PRAISE 仍按最強單維，因為它講的是「這個人」，
    不是他的路徑。 */
@@ -1028,7 +1046,8 @@ function renderResult(){
      ⚠️ sk 與 wk 一定要取自同一次 getCombo——各自排序的話平手會往兩個方向倒，
      出現「最強是 A、最弱也是 A」。帶 muscleScores 進去＝平手用 12 格再比。 */
   var g=getCombo(scores,muscleScores),wk=g.wk,sk=g.sk,sk2=g.sk2;
-  track("result_view",{weakest_dim:wk,persona:g.comboKey,potential:scores.potential});
+  var stage=stageOf(incIdx);   /* 跑通／優化：決定下半張卡走哪一套（見 stageOf 註解） */
+  track("result_view",{weakest_dim:wk,persona:g.comboKey,stage:stage,potential:scores.potential});
 
   /* 第零區：身分卡。
      ⭐ 2026-11-26 老師定：身分從「最強一維＝○○型溝通者」改成**最強兩維＝六種甜蜜路徑之一**
@@ -1075,9 +1094,27 @@ function renderResult(){
 
   /* 第三區（強項組合路徑）2026-09-05【果-4】下架——文案留在 atpi-core.js COMBO_PATH，之後進 Email 報告。 */
 
-  // 第四區：最大缺口（維度層）＋ 它的 3 塊小肌群（2026-09-05【果-5】＝最弱那塊大肌肉的三塊，弱的排前面）
-  document.getElementById("r-weak-name").textContent=DIMS[wk].name+"（"+DIMS[wk].desc.split("・")[1]+"）——現在先練這塊，最有感";
-  document.getElementById("r-weak-desc").textContent=WEAK_DESC[wk];
+  /* 第四區：下一步。⭐ 2026-11-27 起**照年收分兩套**（為什麼要分、為什麼 L2 算跑通，見 stageOf）。
+       run（跑通，≤120 萬，七成的人）＝走最強兩維那一條：小標講路徑、內文用 COMBO_PATH.flow
+         的四步（那是老師 09-08 拍板過的路徑文案，不另外編一份），弱項明說「先繞過」。
+       opt（優化，120 萬以上）＝維持 9 月版的「補第三塊」，只把用語對齊手冊的「第三維」。
+     ⚠️ 兩套共用同一組 DOM（r-weak-*），不要為了分流複製一份 HTML 區塊出來——
+        複製出來的那份遲早只有一邊會被改到。
+     ⚠️ 上面那個症狀＋誤區框（renderCtx）照舊掛最弱維，兩套都不動：它講的是「你現在看到的畫面」
+        跟「多數人會怎麼修」，對跑通期反而更對位——誤區就是去補弱，解法才是走最強那條。 */
+  var focusDim=(stage==="run")?sk:wk;   /* 下面那三塊小肌群要列哪一維：跑通看最強、優化看最缺 */
+  var nm=function(k){return DIMS[k].name.replace("肌肉","");};
+  if(stage==="run"){
+    document.getElementById("r-weak-label").textContent="你現在最省力的一步";
+    document.getElementById("r-weak-name").textContent="把「"+nm(sk)+"＋"+nm(sk2)+"」這條路先跑通\n——另外兩塊先繞過";
+    document.getElementById("r-weak-desc").textContent=g.combo.flow;
+  }else{
+    /* 用語：手冊的優化心法原話是「定位這條路徑最缺的第三維，針對補那一格」，但「缺」「補」
+       是對外赤字語言禁用字，所以畫面上改成正向講法，意思不動。 */
+    document.getElementById("r-weak-label").textContent="接下來最有感的第三塊";
+    document.getElementById("r-weak-name").textContent=DIMS[wk].name+"（"+DIMS[wk].desc.split("・")[1]+"）\n——練起這塊，整條路才接得上";
+    document.getElementById("r-weak-desc").textContent=WEAK_DESC[wk];
+  }
   /* 2026-09-15 老師更正：進館（參觀席）只解鎖 1 塊＝專屬招（visitor.html 是 2 塊地基＋1 專屬招），
      另外 2 塊要成為會員才開。舊文案寫「這三塊就是你的第一份課表」是超收，
      而且會讓人進館後發現對不上。改成照實講解鎖節奏——反正「還沒解鎖」本來就是這頁最大的鉤子。 */
@@ -1089,16 +1126,21 @@ function renderResult(){
      解法不是加題（會拉長測驗），是**把平手講成平手**：差距 < 1 分就並列，讓他自己挑。
      三個好處：測量上誠實、不做假精準、他自己選的那塊承諾感更高。
      （目前計分是整數，所以 <1 實際上就是同分；門檻寫成 1 是為了之後改小數計分也不用回來改。） */
-  var d=DIMS[wk];
-  var wkMuscles=musclesOfDim(wk).slice().sort(function(a,b){return (muscleScores[a]||0)-(muscleScores[b]||0);});
+  var d=DIMS[focusDim];
+  var wkMuscles=musclesOfDim(focusDim).slice().sort(function(a,b){return (muscleScores[a]||0)-(muscleScores[b]||0);});
   var lowest=muscleScores[wkMuscles[0]]||0;
   var tiedN=wkMuscles.filter(function(m){return (muscleScores[m]||0)-lowest<1;}).length;
+  /* 平手文案分兩套：跑通版列的是他**最強**那一維，三塊常常一起滿分，
+     沿用「一樣低」會變成在罵他最強的地方。 */
   document.getElementById("r-weak3-title").textContent=tiedN>1
-    ? d.name+"的 3 塊小肌群——有 "+tiedN+" 塊一樣低，進館先解鎖 1 塊（你挑）"
+    ? d.name+"的 3 塊小肌群——有 "+tiedN+" 塊"+(stage==="run"?"分數一樣":"一樣低")+"，進館先解鎖 1 塊（你挑）"
     : d.name+"的 3 塊小肌群——進館先解鎖第 1 塊";
-  document.getElementById("r-weak3-foot").textContent=tiedN>1
-    ? "分數一樣低就是一樣低，我們不幫你硬排名次——挑你比較常遇到那個場合的先練。一次一塊就好。"
-    : "進館先練解鎖的那一塊就好——不必三塊一起顧，更不必四大肌肉一起顧。";
+  /* 跑通版多一句前導：這三塊是他「最強那一維」裡面的，不講清楚會被讀成「你這裡也不行」。
+     講法是全貌感那套——整條路已經走了一段，只差一格沒打開（別寫成還缺多少）。 */
+  document.getElementById("r-weak3-foot").textContent=(stage==="run"?"這三塊是你最強那一維裡面的——這條路你已經走了一段，先打開一格，整條就順了。":"")
+   +(tiedN>1
+    ? (stage==="run"?"分數一樣就是一樣，我們不幫你硬排名次":"分數一樣低就是一樣低，我們不幫你硬排名次")+"——挑你比較常遇到那個場合的先練。一次一塊就好。"
+    : "進館先練解鎖的那一塊就好——不必三塊一起顧，更不必四大肌肉一起顧。");
   var w3=document.getElementById("r-weak3");
   w3.innerHTML="";
   wkMuscles.forEach(function(mkey,i){
@@ -1126,7 +1168,11 @@ function renderResult(){
     row.appendChild(n); row.appendChild(bar); row.appendChild(v);
     w3.appendChild(row);
   });
-  document.getElementById("r-cta-desc").textContent=CTA_DESC[wk];
+  /* 出口文案也跟著分流：跑通期不能用 CTA_DESC（那四句全是「先練你最弱的」）。
+     跑通版按最強兩維組句，不用查表——四維兩兩組合有六種，另外寫六句只會跟 COMBO_PATH 重疊。 */
+  document.getElementById("r-cta-desc").textContent=(stage==="run")
+    ? "你最強的是「"+nm(sk)+"＋"+nm(sk2)+"」——這條路你已經走了一段，差的不是再多學兩套方法，是把這條路上還沒打開的那一格練起來。進館先練那一塊，另外兩塊等這條跑順了再回來。"
+    : CTA_DESC[wk];
 
   document.getElementById("linesave-wrap").style.display=(!userId&&liffReady)?"block":"none";
   show("s-result");
