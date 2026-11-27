@@ -7,6 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;900&display=swap">
 <style>
+/* ══ 這一段是正式 index.html 的 CSS 原封不動搬過來（由 _build-quiz-demo.py 注入） ══
+   別在這裡改樣式——改了下次重跑產生器就沒了。要改樣式請改 index.html。 */
+
 /* ⟦視覺tokens⟧ 由 productkit/_tools/gen_視覺tokens_css.py 產生，請勿手改——改值去 3-教材/_圖產生器/視覺tokens.json */
 :root {
   --skew: -12deg;          /* 樞紐釘基線 50% 100%，一張圖裡所有片同角同軸 */
@@ -20,15 +23,42 @@
   --slice-todo-a: .35;
   --slice-todo-dash: 8px 8px;
   --slice-base: .13;       /* 退場＝灰階打底，不准改虛線（虛線已經是「還沒到」）*/
+  --vt-dim: #704a3d;
+  --vt-faint: #93756a;
+  --vt-acc: #B07434;
+  --vt-surface: linear-gradient(160deg,#F7F1EC 0%,#EDDDCE 100%);
+  --vt-radius: 26px;
+  --vt-ghost-o: 0.11;
+  --vt-glow: none;
+  --vt-glass-bg: rgba(255,255,255,0.72);
+  --vt-glass-line: rgba(74,27,12,0.1);
+  --vt-glass-sh: 0 24px 58px rgba(74,27,12,.13);
+  --vt-glass-blur: blur(14px);
 }
-/* ⟦/視覺tokens⟧ */
-/* ══ 這一段是正式 index.html 的 CSS 原封不動搬過來（由 _build-quiz-demo.py 注入） ══
-   別在這裡改樣式——改了下次重跑產生器就沒了。要改樣式請改 index.html。 */
+.vt-bed{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 
+.vt-mesh,.vt-grid,.vt-field{position:absolute;pointer-events:none}
+.vt-mesh{inset:0;background:radial-gradient(980px 660px at 80% 14%, rgba(201,154,78,0.22), transparent 62%),radial-gradient(820px 580px at 8% 88%, rgba(198,96,58,0.14), transparent 62%),radial-gradient(640px 460px at 52% 110%, rgba(110,140,168,0.09), transparent 62%)}
+.vt-grid{inset:0;opacity:0.05;
+ background-image:linear-gradient(#4A1B0C 1px,transparent 1px),
+  linear-gradient(90deg,#4A1B0C 1px,transparent 1px);
+ background-size:72px 72px;
+ -webkit-mask-image:radial-gradient(1280px 760px at 50% 44%, #000 26%, transparent 76%);mask-image:radial-gradient(1280px 760px at 50% 44%, #000 26%, transparent 76%)}
+.vt-field{inset:-10% -14%;opacity:0.035;transform:skewX(-12deg);
+ background:repeating-linear-gradient(90deg, #4A1B0C 0 3px, transparent 3px 132px);
+ -webkit-mask-image:linear-gradient(105deg, transparent 18%, #000 52%, transparent 92%);mask-image:linear-gradient(105deg, transparent 18%, #000 52%, transparent 92%)}
+.vt-glass{background:rgba(255,255,255,0.72);border:1px solid rgba(74,27,12,0.1);border-radius:26px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 58px rgba(74,27,12,.13);}
+.vt-glass.lit{background:linear-gradient(135deg,rgba(176,116,52,0.3),rgba(255,255,255,0.72));border:1px solid rgba(176,116,52,0.4);border-radius:26px;box-shadow:0 24px 58px rgba(74,27,12,.13);}
+/* ⟦/視覺tokens⟧ */
 /* 視覺對齊 member.html（2026-09-05 老師指示）：統一元素搬入、席位色用 A 磚橘。
    規範真相＝productkit 30-App介面規範（§5 席位色系統／§6 席位橫幅＋行動鈕）。 */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-html,body{background:#F7F1EC;font-family:"Noto Sans TC","PingFang TC",-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;color:#4A1B0C;-webkit-font-smoothing:antialiased;}
+/* 🔴 底色只能寫在 `body`，不能寫 `html,body`。`html` 一旦有自己的背景，瀏覽器就**不會**
+   把 body 的背景提升到畫布（canvas）；body 的背景改成照一般盒子畫，而它畫的順序
+   **在負 z-index 子層之後**——底三層（.vt-bed，z-index:-1）就整片被蓋掉。
+   只寫 body：背景被提升到畫布，body 自己視為透明，底三層才露得出來。 */
+body{background:#F7F1EC;}
+html,body{font-family:"Noto Sans TC","PingFang TC",-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;color:#4A1B0C;-webkit-font-smoothing:antialiased;}
 /* 席位橫幅（30-規範 §6）：quiz＝A 磚橘（深版→原版，同 visitor/member 構法） */
 .tb{background:linear-gradient(135deg,#AF5433,#C6603A);padding:16px 20px 14px;color:#fff;}
 .tb-k{display:flex;align-items:center;font-size:11px;letter-spacing:3px;font-weight:700;color:rgba(255,255,255,.85);}
@@ -57,7 +87,11 @@ html,body{background:#F7F1EC;font-family:"Noto Sans TC","PingFang TC",-apple-sys
 @media (prefers-reduced-motion:reduce){.ld-logo,.boot-dots span{animation:none;}}
 .screen{display:none;}.screen.active{display:block;}
 .wrap{max-width:480px;margin:0 auto;padding:1rem;}
-.card{background:#fff;border-radius:18px;padding:18px 16px;border:1px solid #E8DDD3;box-shadow:0 2px 10px rgba(90,60,30,.05);margin-bottom:14px;}
+/* 卡＝破壞式玻璃，值吃 ⟦視覺tokens⟧ 的 --vt-glass-*（不是 `.vt-glass` class：那個區塊
+   在檔頭，蓋不過這裡）。只有「卡」換玻璃——`.bub` `.opt` `.field input` 這些
+   氣泡與控件維持實色白，半透明會讓底三層透進輸入區，看起來像髒掉。
+   圓角留 18px 不用 token 的 26（那是 1920 畫布的值，手機卡上會圓成藥丸）。 */
+.card{background:var(--vt-glass-bg);border-radius:18px;padding:18px 16px;border:1px solid var(--vt-glass-line);backdrop-filter:var(--vt-glass-blur);-webkit-backdrop-filter:var(--vt-glass-blur);box-shadow:var(--vt-glass-sh);margin-bottom:14px;}
 .hero{display:flex;align-items:flex-start;gap:10px;margin-bottom:1rem;}
 .av{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid #E6DAD1;flex-shrink:0;}
 .bub{background:#fff;border:0.5px solid #E6DAD1;border-radius:0 14px 14px 14px;padding:10px 12px;font-size:15px;color:#5A3A2A;line-height:1.7;flex:1;}
@@ -84,12 +118,16 @@ html,body{background:#F7F1EC;font-family:"Noto Sans TC","PingFang TC",-apple-sys
    看起來左鬆右緊＝距離很怪。改成等寬薄片＋固定 gap，間距從頭到尾一樣。
    右邊 19px＝最高片 88px 的斜角呼吸位（88×tan12°）。
    點擊區＝整欄（寬約 1/5、高 ≥56px），比原本 52px 的圓好點很多。 */
-.degrow{display:flex;align-items:flex-end;gap:10px;border-bottom:2px solid rgba(74,27,12,.18);padding:16px 19px 0 4px;}
-.degw{flex:1;min-height:56px;display:flex;align-items:flex-end;background:none;border:none;padding:0;cursor:pointer;}
-.degc{display:block;width:100%;border-radius:6px 6px 0 0;background:#fff;border:2px solid #9C8879;border-bottom:0;transform:skewX(var(--skew));transform-origin:50% 100%;transition:background .15s,border-color .15s,box-shadow .15s,transform .15s;}
-.degw:active .degc{transform:skewX(var(--skew)) translateY(3px);}
-.deglbls{display:flex;justify-content:space-between;font-size:13px;color:#8A7266;margin-top:10px;padding:0 19px 0 4px;}
-.degcap{text-align:center;font-size:15px;font-weight:500;margin-top:12px;min-height:24px;}
+/* 反應階梯：五列由淺到深，左邊的斜切薄片越寬＝對方走得越遠（薄片語言照 §3.9）。
+   橫排薄片版（頻率量表時代）已退役——句子進了選項，一排放不下五句。 */
+.ladder{display:flex;flex-direction:column;gap:8px;}
+.lrow{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #E6DAD1;border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;width:100%;}
+/* .lbar（選項前那條由窄到寬的斜切薄片）2026-11-27 老師拿掉：「那個框框其實應該要表現強弱，
+   但對客戶來說，其實不明所以」。它要成立得先知道五個選項是一把有方向的尺，而受測者第一次
+   看到只覺得是裝飾。選中狀態改由描邊＋底色淡染表示（lrow 的 inline style）。
+   ⚠️ 強弱不是不講了，是不靠圖形講——選項本身由淺到深排序就是那把尺。 */
+.ltxt{font-size:15.5px;color:#5A3A2A;line-height:1.5;}
+.lrow.sel .ltxt{color:#4A1B0C;font-weight:500;}
 .qlabel{display:inline-block;font-size:14px;background:#F0E3DB;color:#993C1D;border-radius:8px;padding:2px 8px;margin-bottom:8px;}
 .qtxt{font-size:18px;font-weight:500;color:#4A1B0C;line-height:1.65;margin-bottom:1.25rem;}
 .opt{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E6DAD1;border-radius:12px;padding:13px 14px;cursor:pointer;text-align:left;width:100%;margin-bottom:8px;}
@@ -144,7 +182,7 @@ html,body{background:#F7F1EC;font-family:"Noto Sans TC","PingFang TC",-apple-sys
 .dq-pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;color:#8a6a1e;background:#F3E7CF;border-radius:20px;padding:4px 12px;}
 .dq-cd{background:#fff;border-radius:16px;padding:17px 16px;box-shadow:0 2px 10px rgba(74,27,12,.05);}
 .dq-sec{font-size:13px;font-weight:700;color:#6E4A3C;margin-bottom:11px;}
-.dq-rule4{height:2px;border-radius:2px;background:linear-gradient(90deg,#C6603A,#6E8B77,#6E8CA8,#C99A4E);margin-top:14px;}
+.dq-rule4{height:2px;border-radius:2px;background:linear-gradient(90deg,#C6603A,#2F7F5E,#6E8CA8,#C99A4E);margin-top:14px;}
 .dq-go{margin-top:14px;width:100%;display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#C6603A 0%,#C99A4E 100%);text-shadow:0 1px 2px rgba(0,0,0,.18);color:#fff;border:0;border-radius:16px;padding:17px;font-size:17px;font-weight:700;font-family:inherit;cursor:pointer;min-height:56px;box-shadow:0 6px 18px rgba(198,96,58,.28);transition:transform .15s;}
 .dq-go:active{transform:scale(.97);}
 .dq-hero-t{font-size:28px;font-weight:900;line-height:1.35;margin-top:12px;color:#4A1B0C;}
@@ -175,11 +213,11 @@ html,body{background:#F7F1EC;font-family:"Noto Sans TC","PingFang TC",-apple-sys
 .dq-walltg{width:100%;background:none;border:0;color:#AF5433;font-weight:700;font-size:13.5px;padding:14px 0 2px;cursor:pointer;font-family:inherit;min-height:44px;text-align:center;}
 .dq-bshint{margin-top:14px;font-size:12.5px;color:#6E4A3C;background:#EFE6DB;border-radius:10px;padding:9px 12px;line-height:1.7;font-weight:600;}
 .dq-map{position:relative;padding-left:26px;}
-.dq-map:before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(180deg,#C6603A,#6E8B77,#6E8CA8,#C99A4E);}
+.dq-map:before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(180deg,#C6603A,#2F7F5E,#6E8CA8,#C99A4E);}
 .dq-stn{position:relative;padding:9px 0 9px 6px;}
 .dq-stn:before{content:"";position:absolute;left:-24px;top:16px;width:13px;height:13px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(74,27,12,.2);}
 .dq-stn.here:before{background:#C6603A;animation:dqherepulse 1.8s infinite;}
-.dq-stn.n2:before{background:#6E8B77;}
+.dq-stn.n2:before{background:#2F7F5E;}
 .dq-stn.n3:before{background:#6E8CA8;}
 .dq-stn.n4:before{background:#C99A4E;}
 @keyframes dqherepulse{0%,100%{box-shadow:0 0 0 0 rgba(198,96,58,.4);}50%{box-shadow:0 0 0 7px rgba(198,96,58,0);}}
@@ -260,13 +298,13 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
 
 <section class="x-row" data-key="boot"><div class="x-left"><div class="x-cap"><b>畫面 0｜開場等待頁（boot）</b><span>開頁先蓋滿版咖啡漸層卡，LIFF 載入完成就收掉。跨頁 canon：載入中一律咖啡漸層。</span></div><div class="x-frame x-dark" data-key="boot">
   <div class="boot-card">
-    <svg class="ld-logo" width="66" height="49" viewBox="-52 -30 104 72" aria-hidden="true"><g fill="none" stroke="#E8C89A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-36 -22 L36 -22 Q48 -22 48 -10"></path><path d="M48 -10 L48 10 Q48 22 36 22"></path><path d="M36 22 L-6 22 L-16 36 L-22 22 L-36 22 Q-48 22 -48 10"></path><path d="M-48 10 L-48 -10 Q-48 -22 -36 -22"></path></g><circle cx="-21" cy="0" r="5" fill="#C6603A"></circle><circle cx="-7" cy="0" r="5" fill="#6E8B77"></circle><circle cx="7" cy="0" r="5" fill="#6E8CA8"></circle><circle cx="21" cy="0" r="5" fill="#C99A4E"></circle></svg>
+    <svg class="ld-logo" width="66" height="49" viewBox="-52 -30 104 72" aria-hidden="true"><g fill="none" stroke="#E8C89A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-36 -22 L36 -22 Q48 -22 48 -10"></path><path d="M48 -10 L48 10 Q48 22 36 22"></path><path d="M36 22 L-6 22 L-16 36 L-22 22 L-36 22 Q-48 22 -48 10"></path><path d="M-48 10 L-48 -10 Q-48 -22 -36 -22"></path></g><circle cx="-21" cy="0" r="5" fill="#C6603A"></circle><circle cx="-7" cy="0" r="5" fill="#2F7F5E"></circle><circle cx="7" cy="0" r="5" fill="#6E8CA8"></circle><circle cx="21" cy="0" r="5" fill="#C99A4E"></circle></svg>
     <div class="boot-k">影響力健身房</div>
     <div class="boot-t">練好溝通，你就有影響力</div>
     <div class="boot-s">準備你的影響力健檢…</div>
     <div class="boot-dots">
       <span style="background:#C6603A;"></span>
-      <span style="background:#6E8B77;animation-delay:.18s;"></span>
+      <span style="background:#2F7F5E;animation-delay:.18s;"></span>
       <span style="background:#6E8CA8;animation-delay:.36s;"></span>
       <span style="background:#C99A4E;animation-delay:.54s;"></span>
     </div>
@@ -275,7 +313,7 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
 <section class="x-row" data-key="tb"><div class="x-left"><div class="x-cap"><b>共用｜席位橫幅</b><span>每個畫面上方都有。quiz＝A 磚橘席位色；連點 logo 5 下＝重測彩蛋；Aa＝字級開關。</span></div><div class="x-frame" data-key="tb"><div class="tb" id="tb__app-logo">
   <div class="tb-k"><span>ATPIFIT · MUSCLE CHECK</span><div class="tb-d">免費 · 3 分鐘</div><button class="aa-btn" id="tb__aaBtn" aria-label="調整字體大小">Aa</button></div>
   <div class="tb-r">
-    <svg width="30" height="22" viewBox="-52 -30 104 72" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-36 -22 L36 -22 Q48 -22 48 -10"></path><path d="M48 -10 L48 10 Q48 22 36 22"></path><path d="M36 22 L-6 22 L-16 36 L-22 22 L-36 22 Q-48 22 -48 10"></path><path d="M-48 10 L-48 -10 Q-48 -22 -36 -22"></path></g><circle cx="-21" cy="0" r="5" fill="#C6603A" stroke="#fff" stroke-width="1.4"></circle><circle cx="-7" cy="0" r="5" fill="#6E8B77" stroke="#fff" stroke-width="1.4"></circle><circle cx="7" cy="0" r="5" fill="#6E8CA8" stroke="#fff" stroke-width="1.4"></circle><circle cx="21" cy="0" r="5" fill="#C99A4E" stroke="#fff" stroke-width="1.4"></circle></svg>
+    <svg width="30" height="22" viewBox="-52 -30 104 72" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-36 -22 L36 -22 Q48 -22 48 -10"></path><path d="M48 -10 L48 10 Q48 22 36 22"></path><path d="M36 22 L-6 22 L-16 36 L-22 22 L-36 22 Q-48 22 -48 10"></path><path d="M-48 10 L-48 -10 Q-48 -22 -36 -22"></path></g><circle cx="-21" cy="0" r="5" fill="#C6603A" stroke="#fff" stroke-width="1.4"></circle><circle cx="-7" cy="0" r="5" fill="#2F7F5E" stroke="#fff" stroke-width="1.4"></circle><circle cx="7" cy="0" r="5" fill="#6E8CA8" stroke="#fff" stroke-width="1.4"></circle><circle cx="21" cy="0" r="5" fill="#C99A4E" stroke="#fff" stroke-width="1.4"></circle></svg>
     <div class="tb-n">影響力健身房</div><span class="hall">影響力健檢</span>
   </div>
   <div class="tb-s">練好溝通，你就有影響力</div>
@@ -361,8 +399,8 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
         <div style="font-size:15px;font-weight:600;color:#AF5433;margin-bottom:2px;">吸引肌肉——讓他想靠近</div>
         <div style="font-size:15px;color:#5A3A2A;line-height:1.6;">少了它：說再多，對方點頭就走。</div>
       </div>
-      <div style="background:#DCE7DE;border-left:3px solid #6E8B77;border-radius:0 12px 12px 0;padding:11px 13px;">
-        <div style="font-size:15px;font-weight:600;color:#5C7464;margin-bottom:2px;">信任肌肉——讓他願意說</div>
+      <div style="background:#CDEBDF;border-left:3px solid #2F7F5E;border-radius:0 12px 12px 0;padding:11px 13px;">
+        <div style="font-size:15px;font-weight:600;color:#2D7B5B;margin-bottom:2px;">信任肌肉——讓他願意說</div>
         <div style="font-size:15px;color:#5A3A2A;line-height:1.6;">少了它：他可能喜歡你，但真心話和錢都留著。</div>
       </div>
       <div style="background:#DDE6EE;border-left:3px solid #6E8CA8;border-radius:0 12px 12px 0;padding:11px 13px;">
@@ -399,7 +437,15 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q1__q-hint" style="display:none;font-size:13.5px;color:#8A7266;line-height:1.7;margin:-6px 0 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q1__q-hint" style="display:none;font-size:13.5px;color:#8A7266;line-height:1.7;margin:-6px 0 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
   <div id="q1__opts-wrap"><button class="opt"><div class="odot">1</div><span class="otxt">多賺 20 萬以內</span></button><button class="opt"><div class="odot">2</div><span class="otxt">多賺 20～100 萬</span></button><button class="opt"><div class="odot">3</div><span class="otxt">多賺 100～300 萬</span></button><button class="opt"><div class="odot">4</div><span class="otxt">多賺 300 萬以上</span></button></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev hide" id="q1__btn-prev">← 上一題</button>
@@ -417,7 +463,15 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q2__q-hint" style="display:none;font-size:13.5px;color:#8A7266;line-height:1.7;margin:-6px 0 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q2__q-hint" style="display:none;font-size:13.5px;color:#8A7266;line-height:1.7;margin:-6px 0 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
   <div id="q2__opts-wrap"><button class="opt"><div class="odot">1</div><span class="otxt">職場與家人——說話有份量、有人聽</span></button><button class="opt"><div class="odot">2</div><span class="otxt">溝通．談判．合作（一對一）——他主動問「怎麼跟你合作」</span></button><button class="opt"><div class="odot">3</div><span class="otxt">上台分享．帶團隊（一對多）——一開口全場想聽，並且有下一步行動</span></button><button class="opt"><div class="odot">4</div><span class="otxt">經營自媒體 IP——讓看的人從陌生變成想找你</span></button></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev" id="q2__btn-prev">← 上一題</button>
@@ -426,7 +480,7 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
   <div class="progtop"><span id="q3__q-counter">第 3 題，共 16 題</span></div>
   <div class="progslices" id="q3__prog-slices"><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(198, 96, 58);"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="qlabel" id="q3__q-label" style="color: rgb(175, 84, 51); background: rgba(198, 96, 58, 0.133);">吸引肌肉｜讓他開口</div>
-  <div class="qtxt" id="q3__q-text">剛認識、還不熟的場合：你開口之後，對方會接著聊下去——不是客套一兩句就結束。</div>
+  <div class="qtxt" id="q3__q-text">第一次見到他、還不熟，你先開了口——</div>
   <!-- 肌肉題常駐提示（renderQ 依 q.muscle 顯示）：一行解三件事——
        題幹是敘述句所以要補「問題」本身；行為回憶提示＝自評膨脹的煞車；「沒機會做」也歸到選 1。 -->
   <!-- 這一行同時扛三件事，少一件就會有系統性偏誤，不要為了短而刪：
@@ -435,16 +489,24 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q3__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
-  <div id="q3__opts-wrap"><div class="degrow"><button class="degw" aria-label="幾乎不會"><span class="degc" style="height: 20px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="偶爾"><span class="degc" style="height: 37px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="一半一半"><span class="degc" style="height: 54px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="多數時候"><span class="degc" style="height: 71px; background: rgb(198, 96, 58); border-color: rgb(198, 96, 58); box-shadow: rgba(198, 96, 58, 0.333) 0px 3px 10px;"></span></button><button class="degw" aria-label="幾乎每次"><span class="degc" style="height: 88px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button></div><div class="deglbls"><span>幾乎不會</span><span>幾乎每次</span></div><div class="degcap" id="q3__deg-cap" style="color: rgb(175, 84, 51);">多數時候</div></div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q3__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
+  <div id="q3__opts-wrap"><div class="ladder"><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他禮貌回一句就停了，然後安靜</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他會回話，但話題都是我在找、他在接</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他開始問我問題，換他丟話題</span></button><button class="lrow sel" style="background: rgba(198, 96, 58, 0.1); border-color: rgb(175, 84, 51);"><span class="ltxt">他主動講到自己的事：在忙什麼、最近怎樣</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說「加個 LINE」「下次再聊」</span></button></div></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev" id="q3__btn-prev">← 上一題</button>
 </div></div></div><aside class="x-side"><div class="x-sh">在這裡寫你要怎麼改</div><textarea class="x-note" data-key="q3" placeholder="這一屏想改什麼？直接寫（自動存）"></textarea><div class="x-diff" data-key="q3"></div></aside></section>
 <section class="x-row" data-key="q4"><div class="x-left"><div class="x-cap"><b>畫面 3-4｜第 4 題（共 16 題）</b><span>信任肌肉｜讓他敢說・肌肉題（1–5 錨點，選了就自動前進）</span></div><div class="x-frame" data-key="q4"><div class="card">
   <div class="progtop"><span id="q4__q-counter">第 4 題，共 16 題</span></div>
-  <div class="progslices" id="q4__prog-slices"><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(110, 139, 119);"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="qlabel" id="q4__q-label" style="color: rgb(92, 116, 100); background: rgba(110, 139, 119, 0.133);">信任肌肉｜讓他敢說</div>
-  <div class="qtxt" id="q4__q-text">當你講了自己還沒做到的事，對方也會跟著講他的——他的難處、他還在卡的地方。</div>
+  <div class="progslices" id="q4__prog-slices"><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(47, 127, 94);"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="qlabel" id="q4__q-label" style="color: rgb(45, 123, 91); background: rgba(47, 127, 94, 0.133);">信任肌肉｜讓他敢說</div>
+  <div class="qtxt" id="q4__q-text">聊到一半，你講了自己還沒做到的事、還在怕的事——</div>
   <!-- 肌肉題常駐提示（renderQ 依 q.muscle 顯示）：一行解三件事——
        題幹是敘述句所以要補「問題」本身；行為回憶提示＝自評膨脹的煞車；「沒機會做」也歸到選 1。 -->
   <!-- 這一行同時扛三件事，少一件就會有系統性偏誤，不要為了短而刪：
@@ -453,8 +515,16 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q4__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
-  <div id="q4__opts-wrap"><div class="degrow"><button class="degw" aria-label="幾乎不會"><span class="degc" style="height: 20px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="偶爾"><span class="degc" style="height: 37px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="一半一半"><span class="degc" style="height: 54px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="多數時候"><span class="degc" style="height: 71px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="幾乎每次"><span class="degc" style="height: 88px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button></div><div class="deglbls"><span>幾乎不會</span><span>幾乎每次</span></div><div class="degcap" id="q4__deg-cap" style="color: rgb(92, 116, 100);"></div></div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q4__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
+  <div id="q4__opts-wrap"><div class="ladder"><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他安慰我一句，自己的事沒提</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說「我也差不多」，停在這一句</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他講出他也在卡的事，講得籠統</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他講出具體那一件：卡多久、卡在哪一步</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說「這件事我沒跟別人講過」</span></button></div></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev" id="q4__btn-prev">← 上一題</button>
 </div></div></div><aside class="x-side"><div class="x-sh">在這裡寫你要怎麼改</div><textarea class="x-note" data-key="q4" placeholder="這一屏想改什麼？直接寫（自動存）"></textarea><div class="x-diff" data-key="q4"></div></aside></section>
@@ -462,7 +532,7 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
   <div class="progtop"><span id="q5__q-counter">第 5 題，共 16 題</span></div>
   <div class="progslices" id="q5__prog-slices"><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(110, 140, 168);"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="qlabel" id="q5__q-label" style="color: rgb(84, 113, 141); background: rgba(110, 140, 168, 0.133);">專業肌肉｜讓他釐清</div>
-  <div class="qtxt" id="q5__q-text">對方講完他卡住的地方，你回應之後，他會說「對，就是這個」。</div>
+  <div class="qtxt" id="q5__q-text">他講完他卡住的地方，你回應之後——</div>
   <!-- 肌肉題常駐提示（renderQ 依 q.muscle 顯示）：一行解三件事——
        題幹是敘述句所以要補「問題」本身；行為回憶提示＝自評膨脹的煞車；「沒機會做」也歸到選 1。 -->
   <!-- 這一行同時扛三件事，少一件就會有系統性偏誤，不要為了短而刪：
@@ -471,8 +541,16 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q5__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
-  <div id="q5__opts-wrap"><div class="degrow"><button class="degw" aria-label="幾乎不會"><span class="degc" style="height: 20px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="偶爾"><span class="degc" style="height: 37px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="一半一半"><span class="degc" style="height: 54px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="多數時候"><span class="degc" style="height: 71px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="幾乎每次"><span class="degc" style="height: 88px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button></div><div class="deglbls"><span>幾乎不會</span><span>幾乎每次</span></div><div class="degcap" id="q5__deg-cap" style="color: rgb(84, 113, 141);"></div></div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q5__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
+  <div id="q5__opts-wrap"><div class="ladder"><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說「嗯⋯⋯是啊」，話題就淡掉</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說「有道理」，但沒再往下</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說「對，就是這個」</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他自己把現況跟想要的樣子講出來，帶數字</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他自己說出真正卡住那一點，那是他原本沒講的</span></button></div></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev" id="q5__btn-prev">← 上一題</button>
 </div></div></div><aside class="x-side"><div class="x-sh">在這裡寫你要怎麼改</div><textarea class="x-note" data-key="q5" placeholder="這一屏想改什麼？直接寫（自動存）"></textarea><div class="x-diff" data-key="q5"></div></aside></section>
@@ -480,7 +558,7 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
   <div class="progtop"><span id="q6__q-counter">第 6 題，共 16 題</span></div>
   <div class="progslices" id="q6__prog-slices"><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(201, 154, 78);"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="qlabel" id="q6__q-label" style="color: rgb(142, 104, 43); background: rgba(201, 154, 78, 0.133);">推進肌肉｜讓他想要</div>
-  <div class="qtxt" id="q6__q-text">聊完之後，對方會自己說出他想變成什麼樣子——「我也想要那樣」「那我就可以⋯⋯」。</div>
+  <div class="qtxt" id="q6__q-text">這場聊完之後——</div>
   <!-- 肌肉題常駐提示（renderQ 依 q.muscle 顯示）：一行解三件事——
        題幹是敘述句所以要補「問題」本身；行為回憶提示＝自評膨脹的煞車；「沒機會做」也歸到選 1。 -->
   <!-- 這一行同時扛三件事，少一件就會有系統性偏誤，不要為了短而刪：
@@ -489,8 +567,16 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q6__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
-  <div id="q6__opts-wrap"><div class="degrow"><button class="degw" aria-label="幾乎不會"><span class="degc" style="height: 20px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="偶爾"><span class="degc" style="height: 37px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="一半一半"><span class="degc" style="height: 54px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="多數時候"><span class="degc" style="height: 71px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="幾乎每次"><span class="degc" style="height: 88px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button></div><div class="deglbls"><span>幾乎不會</span><span>幾乎每次</span></div><div class="degcap" id="q6__deg-cap" style="color: rgb(142, 104, 43);"></div></div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q6__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
+  <div id="q6__opts-wrap"><div class="ladder"><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說「我再想想」</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他稱讚這件事不錯，沒講到自己</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說「我也想要那樣」</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他自己描述那個樣子：「那我就可以⋯⋯」</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他問「那我要怎麼開始？」</span></button></div></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev" id="q6__btn-prev">← 上一題</button>
 </div></div></div><aside class="x-side"><div class="x-sh">在這裡寫你要怎麼改</div><textarea class="x-note" data-key="q6" placeholder="這一屏想改什麼？直接寫（自動存）"></textarea><div class="x-diff" data-key="q6"></div></aside></section>
@@ -498,7 +584,7 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
   <div class="progtop"><span id="q7__q-counter">第 7 題，共 16 題</span></div>
   <div class="progslices" id="q7__prog-slices"><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(198, 96, 58);"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="qlabel" id="q7__q-label" style="color: rgb(175, 84, 51); background: rgba(198, 96, 58, 0.133);">吸引肌肉｜讓他追問</div>
-  <div class="qtxt" id="q7__q-text">別人問「你在做什麼？」你回答完，對方會追問「然後呢？」「你怎麼做到的？」——不是只點頭說「喔喔」。</div>
+  <div class="qtxt" id="q7__q-text">他問你「你是做什麼的？」你回答完——</div>
   <!-- 肌肉題常駐提示（renderQ 依 q.muscle 顯示）：一行解三件事——
        題幹是敘述句所以要補「問題」本身；行為回憶提示＝自評膨脹的煞車；「沒機會做」也歸到選 1。 -->
   <!-- 這一行同時扛三件事，少一件就會有系統性偏誤，不要為了短而刪：
@@ -507,16 +593,24 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q7__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
-  <div id="q7__opts-wrap"><div class="degrow"><button class="degw" aria-label="幾乎不會"><span class="degc" style="height: 20px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="偶爾"><span class="degc" style="height: 37px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="一半一半"><span class="degc" style="height: 54px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="多數時候"><span class="degc" style="height: 71px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="幾乎每次"><span class="degc" style="height: 88px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button></div><div class="deglbls"><span>幾乎不會</span><span>幾乎每次</span></div><div class="degcap" id="q7__deg-cap" style="color: rgb(175, 84, 51);"></div></div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q7__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
+  <div id="q7__opts-wrap"><div class="ladder"><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他點頭說「喔喔」，話題就過去了</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說「聽起來不錯」，然後換別的講</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他追問細節：「然後呢？」「你怎麼做到的？」</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他把自己接上來問：「那我這種情況也可以嗎？」</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說要介紹一個人給我，或約時間再聊這件事</span></button></div></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev" id="q7__btn-prev">← 上一題</button>
 </div></div></div><aside class="x-side"><div class="x-sh">在這裡寫你要怎麼改</div><textarea class="x-note" data-key="q7" placeholder="這一屏想改什麼？直接寫（自動存）"></textarea><div class="x-diff" data-key="q7"></div></aside></section>
 <section class="x-row" data-key="q8"><div class="x-left"><div class="x-cap"><b>畫面 3-8｜第 8 題（共 16 題）</b><span>信任肌肉｜讓他交心・肌肉題（1–5 錨點，選了就自動前進）</span></div><div class="x-frame" data-key="q8"><div class="card">
   <div class="progtop"><span id="q8__q-counter">第 8 題，共 16 題</span></div>
-  <div class="progslices" id="q8__prog-slices"><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(110, 139, 119);"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="qlabel" id="q8__q-label" style="color: rgb(92, 116, 100); background: rgba(110, 139, 119, 0.133);">信任肌肉｜讓他交心</div>
-  <div class="qtxt" id="q8__q-text">你問了之後，對方講出來的比你問的還多——連你沒問到的都說了。</div>
+  <div class="progslices" id="q8__prog-slices"><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(47, 127, 94);"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="qlabel" id="q8__q-label" style="color: rgb(45, 123, 91); background: rgba(47, 127, 94, 0.133);">信任肌肉｜讓他交心</div>
+  <div class="qtxt" id="q8__q-text">你問了他一個問題之後——</div>
   <!-- 肌肉題常駐提示（renderQ 依 q.muscle 顯示）：一行解三件事——
        題幹是敘述句所以要補「問題」本身；行為回憶提示＝自評膨脹的煞車；「沒機會做」也歸到選 1。 -->
   <!-- 這一行同時扛三件事，少一件就會有系統性偏誤，不要為了短而刪：
@@ -525,8 +619,16 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q8__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
-  <div id="q8__opts-wrap"><div class="degrow"><button class="degw" aria-label="幾乎不會"><span class="degc" style="height: 20px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="偶爾"><span class="degc" style="height: 37px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="一半一半"><span class="degc" style="height: 54px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="多數時候"><span class="degc" style="height: 71px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="幾乎每次"><span class="degc" style="height: 88px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button></div><div class="deglbls"><span>幾乎不會</span><span>幾乎每次</span></div><div class="degcap" id="q8__deg-cap" style="color: rgb(92, 116, 100);"></div></div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q8__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
+  <div id="q8__opts-wrap"><div class="ladder"><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他答我問的那一句，就結束了</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他照著我問的回，不多也不少</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他回答完自己補了背景</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他講出我沒問到的事：別的人、別的擔心</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他講到停不下來，最後說「怎麼跟你講這麼多」</span></button></div></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev" id="q8__btn-prev">← 上一題</button>
 </div></div></div><aside class="x-side"><div class="x-sh">在這裡寫你要怎麼改</div><textarea class="x-note" data-key="q8" placeholder="這一屏想改什麼？直接寫（自動存）"></textarea><div class="x-diff" data-key="q8"></div></aside></section>
@@ -534,7 +636,7 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
   <div class="progtop"><span id="q9__q-counter">第 9 題，共 16 題</span></div>
   <div class="progslices" id="q9__prog-slices"><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(110, 140, 168);"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="qlabel" id="q9__q-label" style="color: rgb(84, 113, 141); background: rgba(110, 140, 168, 0.133);">專業肌肉｜讓他有感</div>
-  <div class="qtxt" id="q9__q-text">你當場做一次給對方看，他會說「這真的有用」——不是「聽起來很厲害」。</div>
+  <div class="qtxt" id="q9__q-text">你當場做一次給他看——</div>
   <!-- 肌肉題常駐提示（renderQ 依 q.muscle 顯示）：一行解三件事——
        題幹是敘述句所以要補「問題」本身；行為回憶提示＝自評膨脹的煞車；「沒機會做」也歸到選 1。 -->
   <!-- 這一行同時扛三件事，少一件就會有系統性偏誤，不要為了短而刪：
@@ -543,8 +645,16 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q9__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
-  <div id="q9__opts-wrap"><div class="degrow"><button class="degw" aria-label="幾乎不會"><span class="degc" style="height: 20px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="偶爾"><span class="degc" style="height: 37px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="一半一半"><span class="degc" style="height: 54px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="多數時候"><span class="degc" style="height: 71px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="幾乎每次"><span class="degc" style="height: 88px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button></div><div class="deglbls"><span>幾乎不會</span><span>幾乎每次</span></div><div class="degcap" id="q9__deg-cap" style="color: rgb(84, 113, 141);"></div></div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q9__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
+  <div id="q9__opts-wrap"><div class="ladder"><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他看完說「嗯，了解」</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說「聽起來很厲害」</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說「這真的有用」</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他當場自己試一次</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他試完說「這個我要用」，問我怎麼學</span></button></div></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev" id="q9__btn-prev">← 上一題</button>
 </div></div></div><aside class="x-side"><div class="x-sh">在這裡寫你要怎麼改</div><textarea class="x-note" data-key="q9" placeholder="這一屏想改什麼？直接寫（自動存）"></textarea><div class="x-diff" data-key="q9"></div></aside></section>
@@ -552,7 +662,7 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
   <div class="progtop"><span id="q10__q-counter">第 10 題，共 16 題</span></div>
   <div class="progslices" id="q10__prog-slices"><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(201, 154, 78);"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="qlabel" id="q10__q-label" style="color: rgb(142, 104, 43); background: rgba(201, 154, 78, 0.133);">推進肌肉｜讓他敢要</div>
-  <div class="qtxt" id="q10__q-text">談到要不要做、要不要買的時候，對方會把顧慮直接講出來——錢、時間、還在猶豫什麼，不是丟一句「再看看」。</div>
+  <div class="qtxt" id="q10__q-text">談到要不要做、要不要買的時候——</div>
   <!-- 肌肉題常駐提示（renderQ 依 q.muscle 顯示）：一行解三件事——
        題幹是敘述句所以要補「問題」本身；行為回憶提示＝自評膨脹的煞車；「沒機會做」也歸到選 1。 -->
   <!-- 這一行同時扛三件事，少一件就會有系統性偏誤，不要為了短而刪：
@@ -561,8 +671,16 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q10__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
-  <div id="q10__opts-wrap"><div class="degrow"><button class="degw" aria-label="幾乎不會"><span class="degc" style="height: 20px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="偶爾"><span class="degc" style="height: 37px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="一半一半"><span class="degc" style="height: 54px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="多數時候"><span class="degc" style="height: 71px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="幾乎每次"><span class="degc" style="height: 88px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button></div><div class="deglbls"><span>幾乎不會</span><span>幾乎每次</span></div><div class="degcap" id="q10__deg-cap" style="color: rgb(142, 104, 43);"></div></div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q10__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
+  <div id="q10__opts-wrap"><div class="ladder"><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說「再看看」，就沒下文</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說有興趣，顧慮沒講</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他講出一個顧慮：錢、時間、還在猶豫什麼</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他把顧慮一條一條攤出來，問我怎麼解</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他講出最後那個關卡：要跟誰商量、在怕什麼</span></button></div></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev" id="q10__btn-prev">← 上一題</button>
 </div></div></div><aside class="x-side"><div class="x-sh">在這裡寫你要怎麼改</div><textarea class="x-note" data-key="q10" placeholder="這一屏想改什麼？直接寫（自動存）"></textarea><div class="x-diff" data-key="q10"></div></aside></section>
@@ -570,7 +688,7 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
   <div class="progtop"><span id="q11__q-counter">第 11 題，共 16 題</span></div>
   <div class="progslices" id="q11__prog-slices"><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(198, 96, 58);"></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="qlabel" id="q11__q-label" style="color: rgb(175, 84, 51); background: rgba(198, 96, 58, 0.133);">吸引肌肉｜讓他記得</div>
-  <div class="qtxt" id="q11__q-text">隔一兩個禮拜再見到面，對方還說得出你的特點——不是只剩模糊的印象。</div>
+  <div class="qtxt" id="q11__q-text">隔一兩個禮拜再見到他——</div>
   <!-- 肌肉題常駐提示（renderQ 依 q.muscle 顯示）：一行解三件事——
        題幹是敘述句所以要補「問題」本身；行為回憶提示＝自評膨脹的煞車；「沒機會做」也歸到選 1。 -->
   <!-- 這一行同時扛三件事，少一件就會有系統性偏誤，不要為了短而刪：
@@ -579,16 +697,24 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q11__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
-  <div id="q11__opts-wrap"><div class="degrow"><button class="degw" aria-label="幾乎不會"><span class="degc" style="height: 20px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="偶爾"><span class="degc" style="height: 37px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="一半一半"><span class="degc" style="height: 54px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="多數時候"><span class="degc" style="height: 71px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="幾乎每次"><span class="degc" style="height: 88px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button></div><div class="deglbls"><span>幾乎不會</span><span>幾乎每次</span></div><div class="degcap" id="q11__deg-cap" style="color: rgb(175, 84, 51);"></div></div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q11__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
+  <div id="q11__opts-wrap"><div class="ladder"><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他想不起來我是做什麼的</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他記得見過我，講不出我在做什麼</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說得出我做什麼：「你是做⋯⋯的那位」</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他講得出我故事裡那一段：以前卡在哪、後來怎麼翻的</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他在別人面前用一句話把我介紹出去</span></button></div></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev" id="q11__btn-prev">← 上一題</button>
 </div></div></div><aside class="x-side"><div class="x-sh">在這裡寫你要怎麼改</div><textarea class="x-note" data-key="q11" placeholder="這一屏想改什麼？直接寫（自動存）"></textarea><div class="x-diff" data-key="q11"></div></aside></section>
 <section class="x-row" data-key="q12"><div class="x-left"><div class="x-cap"><b>畫面 3-12｜第 12 題（共 16 題）</b><span>信任肌肉｜讓他當真・肌肉題（1–5 錨點，選了就自動前進）</span></div><div class="x-frame" data-key="q12"><div class="card">
   <div class="progtop"><span id="q12__q-counter">第 12 題，共 16 題</span></div>
-  <div class="progslices" id="q12__prog-slices"><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(110, 139, 119);"></i><i></i><i></i><i></i><i></i></div>
-  <div class="qlabel" id="q12__q-label" style="color: rgb(92, 116, 100); background: rgba(110, 139, 119, 0.133);">信任肌肉｜讓他當真</div>
-  <div class="qtxt" id="q12__q-text">你答應的事後來都做到了——所以有重要的事，對方會直接找你，不是找別人。</div>
+  <div class="progslices" id="q12__prog-slices"><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(47, 127, 94);"></i><i></i><i></i><i></i><i></i></div>
+  <div class="qlabel" id="q12__q-label" style="color: rgb(45, 123, 91); background: rgba(47, 127, 94, 0.133);">信任肌肉｜讓他當真</div>
+  <div class="qtxt" id="q12__q-text">你答應過他一件事，後來——</div>
   <!-- 肌肉題常駐提示（renderQ 依 q.muscle 顯示）：一行解三件事——
        題幹是敘述句所以要補「問題」本身；行為回憶提示＝自評膨脹的煞車；「沒機會做」也歸到選 1。 -->
   <!-- 這一行同時扛三件事，少一件就會有系統性偏誤，不要為了短而刪：
@@ -597,8 +723,16 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q12__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
-  <div id="q12__opts-wrap"><div class="degrow"><button class="degw" aria-label="幾乎不會"><span class="degc" style="height: 20px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="偶爾"><span class="degc" style="height: 37px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="一半一半"><span class="degc" style="height: 54px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="多數時候"><span class="degc" style="height: 71px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="幾乎每次"><span class="degc" style="height: 88px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button></div><div class="deglbls"><span>幾乎不會</span><span>幾乎每次</span></div><div class="degcap" id="q12__deg-cap" style="color: rgb(92, 116, 100);"></div></div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q12__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
+  <div id="q12__opts-wrap"><div class="ladder"><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">我自己忘了，他也沒再提</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他來問進度，我才動</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">我做到了，也跟他回報了</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">下一次有事，他直接找我</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他把要緊的事交給我，或把我推薦給別人</span></button></div></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev" id="q12__btn-prev">← 上一題</button>
 </div></div></div><aside class="x-side"><div class="x-sh">在這裡寫你要怎麼改</div><textarea class="x-note" data-key="q12" placeholder="這一屏想改什麼？直接寫（自動存）"></textarea><div class="x-diff" data-key="q12"></div></aside></section>
@@ -606,7 +740,7 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
   <div class="progtop"><span id="q13__q-counter">第 13 題，共 16 題</span></div>
   <div class="progslices" id="q13__prog-slices"><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(110, 140, 168);"></i><i></i><i></i><i></i></div>
   <div class="qlabel" id="q13__q-label" style="color: rgb(84, 113, 141); background: rgba(110, 140, 168, 0.133);">專業肌肉｜讓他放心</div>
-  <div class="qtxt" id="q13__q-text">你講了一個真實案例——誰做過、後來結果如何——對方會追問「那個人後來怎麼樣？」</div>
+  <div class="qtxt" id="q13__q-text">你講了一個真實案例——誰做過、後來結果如何——</div>
   <!-- 肌肉題常駐提示（renderQ 依 q.muscle 顯示）：一行解三件事——
        題幹是敘述句所以要補「問題」本身；行為回憶提示＝自評膨脹的煞車；「沒機會做」也歸到選 1。 -->
   <!-- 這一行同時扛三件事，少一件就會有系統性偏誤，不要為了短而刪：
@@ -615,8 +749,16 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q13__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
-  <div id="q13__opts-wrap"><div class="degrow"><button class="degw" aria-label="幾乎不會"><span class="degc" style="height: 20px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="偶爾"><span class="degc" style="height: 37px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="一半一半"><span class="degc" style="height: 54px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="多數時候"><span class="degc" style="height: 71px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="幾乎每次"><span class="degc" style="height: 88px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button></div><div class="deglbls"><span>幾乎不會</span><span>幾乎每次</span></div><div class="degcap" id="q13__deg-cap" style="color: rgb(84, 113, 141);"></div></div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q13__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
+  <div id="q13__opts-wrap"><div class="ladder"><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他點頭，沒反應</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說「那很好啊」</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他追問「那個人後來怎麼樣？」</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他問「他跟我情況像不像？」</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說想認識那個人，或要看那份資料</span></button></div></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev" id="q13__btn-prev">← 上一題</button>
 </div></div></div><aside class="x-side"><div class="x-sh">在這裡寫你要怎麼改</div><textarea class="x-note" data-key="q13" placeholder="這一屏想改什麼？直接寫（自動存）"></textarea><div class="x-diff" data-key="q13"></div></aside></section>
@@ -624,7 +766,7 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
   <div class="progtop"><span id="q14__q-counter">第 14 題，共 16 題</span></div>
   <div class="progslices" id="q14__prog-slices"><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(168, 146, 131);"></i><i style="background: rgb(201, 154, 78);"></i><i></i><i></i></div>
   <div class="qlabel" id="q14__q-label" style="color: rgb(142, 104, 43); background: rgba(201, 154, 78, 0.133);">推進肌肉｜讓他答應</div>
-  <div class="qtxt" id="q14__q-text">這場對話結束前，對方會跟你講定下一步什麼時候做——不是一句「再聯絡」。</div>
+  <div class="qtxt" id="q14__q-text">這場對話結束前——</div>
   <!-- 肌肉題常駐提示（renderQ 依 q.muscle 顯示）：一行解三件事——
        題幹是敘述句所以要補「問題」本身；行為回憶提示＝自評膨脹的煞車；「沒機會做」也歸到選 1。 -->
   <!-- 這一行同時扛三件事，少一件就會有系統性偏誤，不要為了短而刪：
@@ -633,8 +775,16 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q14__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
-  <div id="q14__opts-wrap"><div class="degrow"><button class="degw" aria-label="幾乎不會"><span class="degc" style="height: 20px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="偶爾"><span class="degc" style="height: 37px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="一半一半"><span class="degc" style="height: 54px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="多數時候"><span class="degc" style="height: 71px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button><button class="degw" aria-label="幾乎每次"><span class="degc" style="height: 88px; background: rgb(255, 255, 255); border-color: rgb(156, 136, 121); box-shadow: none;"></span></button></div><div class="deglbls"><span>幾乎不會</span><span>幾乎每次</span></div><div class="degcap" id="q14__deg-cap" style="color: rgb(142, 104, 43);"></div></div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q14__q-hint" style="display: block; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
+  <div id="q14__opts-wrap"><div class="ladder"><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">「再聯絡」「有需要跟你說」，沒有下一步</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他說有興趣，但時間要再看</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他講了個大概：「下個月吧」「年後再說」</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他跟我講定日期時間，寫進行事曆</span></button><button class="lrow" style="background: rgb(255, 255, 255); border-color: rgb(230, 218, 209);"><span class="ltxt">他當場答應要準備什麼、要去跟誰說</span></button></div></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev" id="q14__btn-prev">← 上一題</button>
 </div></div></div><aside class="x-side"><div class="x-sh">在這裡寫你要怎麼改</div><textarea class="x-note" data-key="q14" placeholder="這一屏想改什麼？直接寫（自動存）"></textarea><div class="x-diff" data-key="q14"></div></aside></section>
@@ -651,7 +801,15 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q15__q-hint" style="display: none; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q15__q-hint" style="display: none; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
   <div id="q15__opts-wrap"><button class="opt"><div class="odot">1</div><span class="otxt">朋友／舊客戶／商會介紹</span></button><button class="opt"><div class="odot">2</div><span class="otxt">認識的新朋友或陌生人</span></button><button class="opt"><div class="odot">3</div><span class="otxt">社群或網路找上門</span></button><button class="opt"><div class="odot">4</div><span class="otxt">受僱領薪，沒有自己的客戶</span></button></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev" id="q15__btn-prev">← 上一題</button>
@@ -669,7 +827,15 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q16__q-hint" style="display: none; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">當你遇到這種場合時，這件事多常發生？意思到了就算，不必跟例句一模一樣；想不出實例就誠實選「幾乎不會」。</div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q16__q-hint" style="display: none; font-size: 13.5px; color: rgb(138, 114, 102); line-height: 1.7; margin: -6px 0px 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
   <div id="q16__opts-wrap"><button class="opt"><div class="odot">1</div><span class="otxt">0-60萬</span></button><button class="opt"><div class="odot">2</div><span class="otxt">60-120萬</span></button><button class="opt"><div class="odot">3</div><span class="otxt">120-300萬</span></button><button class="opt"><div class="odot">4</div><span class="otxt">300-1000萬</span></button><button class="opt"><div class="odot">5</div><span class="otxt">1000萬以上</span></button></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev" id="q16__btn-prev">← 上一題</button>
@@ -691,15 +857,16 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
 <section class="x-row" data-key="result"><div class="x-left"><div class="x-cap"><b>畫面 5｜結果頁（s-result）</b><span>分數＝示意樣本，走的是正式公式（atpi-core.js）。MUSCLE MAP 這裡是收合態。</span></div><div class="x-frame" data-key="result">
 
   <!-- 第零區：身分卡（2026-09-11 對標 16personalities：先給「你是哪型」的身分，數字其次——
-       身分才是願意截圖分享的東西。最強那塊肌肉＝你的型；命名「○型溝通者」為暫定，老師可再改。 -->
-  <div class="card" id="result__r-identity" style="text-align:center;"><div style="font-size:13px;letter-spacing:2px;color:#8A7266;margin-bottom:10px;">你的影響力型態</div><div style="font-size:26px;font-weight:700;color:#4A1B0C;line-height:1.4;margin-bottom:6px;">你是「<span style="color:#5C7464;">信任型</span>」溝通者</div><div style="font-size:15px;color:#6E4A3C;margin-bottom:14px;">大家願意把真心話留給你。</div><div style="display:flex;gap:5px;align-items:center;padding:0 8px;"><div style="flex:50;height:9px;border-radius:3px;transform:skewX(var(--skew));background:#DED2C6;"></div><div style="flex:75;height:14px;border-radius:3px;transform:skewX(var(--skew));background:#6E8B77;"></div><div style="flex:25;height:9px;border-radius:3px;transform:skewX(var(--skew));background:#DED2C6;"></div><div style="flex:50;height:9px;border-radius:3px;transform:skewX(var(--skew));background:#DED2C6;"></div></div><div style="display:flex;gap:5px;padding:0 8px;margin-top:6px;"><div style="flex:50;font-size:11px;text-align:center;color:#B4A294;font-weight:400;">吸引</div><div style="flex:75;font-size:11px;text-align:center;color:#5C7464;font-weight:700;">信任</div><div style="flex:25;font-size:11px;text-align:center;color:#B4A294;font-weight:400;">專業</div><div style="flex:50;font-size:11px;text-align:center;color:#B4A294;font-weight:400;">推進</div></div></div>
+       身分才是願意截圖分享的東西。2026-11-26 起身分＝最強兩維組成的六種甜蜜路徑，
+       不再是「○○型溝通者」——四選一區辨不出人，而且最強維常常平手。 -->
+  <div class="card" id="result__r-identity" style="text-align:center;"><div style="font-size:13px;letter-spacing:2px;color:#8A7266;margin-bottom:10px;">你的甜蜜路徑</div><div style="font-size:26px;font-weight:700;color:#4A1B0C;line-height:1.4;margin-bottom:6px;">你是「<span style="color:#2D7B5B;">人脈成交操盤者</span>」</div><div style="font-size:15px;color:#6E4A3C;margin-bottom:4px;">他信你，所以你說動就動</div><div style="font-size:12.5px;color:#8A7266;margin-bottom:14px;">信任 ＋ 推進 最強——這兩塊一起用，你最省力</div><div style="display:flex;gap:5px;align-items:center;padding:0 8px;"><div style="flex:58;height:9px;border-radius:3px;transform:skewX(var(--skew));background:#DED2C6;"></div><div style="flex:79;height:14px;border-radius:3px;transform:skewX(var(--skew));background:#2F7F5E;"></div><div style="flex:36;height:9px;border-radius:3px;transform:skewX(var(--skew));background:#DED2C6;"></div><div style="flex:58;height:14px;border-radius:3px;transform:skewX(var(--skew));background:#C99A4E;"></div></div><div style="display:flex;gap:5px;padding:0 8px;margin-top:6px;"><div style="flex:58;font-size:11px;text-align:center;color:#B4A294;font-weight:400;">吸引</div><div style="flex:79;font-size:11px;text-align:center;color:#2D7B5B;font-weight:700;">信任</div><div style="flex:36;font-size:11px;text-align:center;color:#B4A294;font-weight:400;">專業</div><div style="flex:58;font-size:11px;text-align:center;color:#8E682B;font-weight:700;">推進</div></div></div>
 
   <!-- 第一區：已解鎖影響力（2026-09-05 老師備註【果-1】：數值從「尚未解鎖(1000−x)」改成已解鎖 x——只講已點亮的，落差感留給 /1000 自己說話） -->
   <div class="card" style="text-align:center;">
     <div id="result__reset-trigger" style="font-size:14px;color:#993C1D;background:#F0E3DB;border-radius:12px;padding:3px 12px;display:inline-block;margin-bottom:12px;">影響力健檢</div>
     <div style="font-size:15px;color:#6E4A3C;margin-bottom:4px;">已解鎖影響力</div>
     <div style="display:flex;align-items:baseline;justify-content:center;gap:4px;margin-bottom:4px;">
-      <div id="result__r-potential" style="font-size:52px;font-weight:700;color:#C6603A;line-height:1;">159</div>
+      <div id="result__r-potential" style="font-size:52px;font-weight:700;color:#C6603A;line-height:1;">391</div>
       <div style="font-size:18px;color:#8A7266;font-weight:400;">/ 1000</div>
     </div>
     <div style="font-size:14px;color:#8A7266;">吸引 × 信任 × 專業 × 推進　4 大肌肉</div>
@@ -721,7 +888,7 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
   <div class="dq-blk">
     <div class="dq-cd">
       <div class="dq-sec">MUSCLE MAP · <b>影響力肌肉</b></div>
-      <div id="result__bs-map"><div class="slw" style="--sg:21px;"><div class="slv"><span style="color:#8A7266;">50</span><span style="color:#8A7266;">75</span><span style="color:#54718D;">25</span><span style="color:#8A7266;">50</span></div><div class="srow"><div class="sl past" style="height:72px;--fh:120px;background:#F4E1D9;"></div><div class="sl past" style="height:96px;--fh:120px;background:#DCE7DE;"></div><div class="sl now" style="height:48px;--fh:120px;background:#6E8CA8;box-shadow:0 2px 8px #6E8CA844;"></div><div class="sl past" style="height:72px;--fh:120px;background:#F1E5CC;"></div></div><div class="slbl"><span class=""><i style="color:#AF5433;">ATTRACT</i>吸引</span><span class=""><i style="color:#5C7464;">TRUST</i>信任</span><span class=""><i style="color:#54718D;">PROFESSIONAL</i>專業</span><span class=""><i style="color:#8E682B;">IMPACT</i>推進</span></div></div><div class="dq-wallnote">實色＝先練這塊最有感・淡色＝已經量過・背後淡影＝這把尺的滿格。<br>0–100 ＝ 你在這把尺上已解鎖到哪，不是跟別人比的名次。</div><button class="dq-walltg">每塊再拆成 3 小塊，看這 12 塊 ▾</button></div>
+      <div id="result__bs-map"><div class="slw" style="--sg:22px;"><div class="slv"><span style="color:#8A7266;">58</span><span style="color:#8A7266;">79</span><span style="color:#54718D;">36</span><span style="color:#8A7266;">58</span></div><div class="srow"><div class="sl past" style="height:80px;--fh:120px;background:#F4E1D9;"></div><div class="sl past" style="height:100px;--fh:120px;background:#CDEBDF;"></div><div class="sl now" style="height:59px;--fh:120px;background:#6E8CA8;box-shadow:0 2px 8px #6E8CA844;"></div><div class="sl past" style="height:80px;--fh:120px;background:#F1E5CC;"></div></div><div class="slbl"><span class=""><i style="color:#AF5433;">ATTRACT</i>吸引</span><span class=""><i style="color:#2D7B5B;">TRUST</i>信任</span><span class=""><i style="color:#54718D;">PROFESSIONAL</i>專業</span><span class=""><i style="color:#8E682B;">IMPACT</i>推進</span></div></div><div class="dq-wallnote">實色＝先練這塊最有感・淡色＝已經量過・背後淡影＝這把尺的滿格。<br>0–100 ＝ 你在這把尺上已解鎖到哪，不是跟別人比的名次。</div><button class="dq-walltg">每塊再拆成 3 小塊，看這 12 塊 ▾</button></div>
       <!-- 分享降級（2026-09-15 老師：頁尾三顆鈕不利於下一步）：分享從頁尾的深色大卡
            收成這裡的一行連結——要傳出去的就是這張圖，放在圖旁邊比放在錢鈕旁邊合理，
            而且頁尾就只剩一顆錢鈕（CTA 三層系統：一頁一顆漸層鈕）。 -->
@@ -748,15 +915,31 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
       <div id="result__r-ctx-sym" style="font-size:16px;font-weight:600;color:#4A1B0C;line-height:1.65;margin-bottom:8px;">他說「聽起來不錯」，回去就沒消息了。</div>
       <div id="result__r-ctx-mis" style="font-size:14.5px;color:#6E4A3C;line-height:1.75;">多數人會把簡報做得更完整——但他回去沒消息，多半不是資訊不夠，是他沒把你講的接到自己身上。</div>
     </div>
-    <div style="font-size:14px;color:#6E4A3C;margin-bottom:6px;">練起這塊肌肉，CP 值最高</div>
-    <div id="result__r-weak-name" style="font-size:17px;font-weight:600;color:#4A1B0C;margin-bottom:6px;">專業肌肉（讓他要找你）——現在先練這塊，最有感</div>
-    <div id="result__r-weak-desc" style="font-size:15px;color:#6E4A3C;line-height:1.7;white-space:pre-line;">專業肌肉決定他會不會指名找你——他說「聽起來不錯」，但還不確定你能不能解決他的問題，就會回去想想，然後沒有然後。
+    <!-- 2026-11-27：這行從寫死的「練起這塊肌肉，CP 值最高」改成 id，因為下半張卡起改成
+         照年收分跑通／優化兩套（理由見 stageOf 的註解），兩套的小標不一樣。 -->
+    <div id="result__r-weak-label" style="font-size:14px;color:#6E4A3C;margin-bottom:6px;">你現在最省力的兩步</div>
+    <!-- pre-line：兩套文案都在破折號前硬斷行，不讓瀏覽器自己折（優化版會折出孤字「上」）。 -->
+    <div id="result__r-weak-name" style="font-size:17px;font-weight:600;color:#4A1B0C;margin-bottom:6px;white-space:pre-line;">先把「信任＋推進」開到最大
+——再練這條路上的專業肌肉</div>
+    <div id="result__r-weak-desc" style="font-size:15px;color:#6E4A3C;line-height:1.7;white-space:pre-line;">第一步，把你最順手、也最愛做的那兩塊用到滿：
+① 對方本來就相信你這個人
+② 你聽懂他真正在乎的是什麼
+③ 你在結尾自然說出下一步，不拖
+④ 他答應了，而且真的去做
 
-你需要的是把你的本事，用他聽得懂的話說出來，讓他認定「這要問你」。</div>
+第二步，這條路跑起來之後，會一直卡在同一塊——
+專業肌肉。
+還沒跟上的那一塊有三種解法：
+交給別人做、讓系統做、自己學。
+你現在這個階段通常只剩第三條——自己學起來最快，
+而且要練的只有這一塊：
+它就長在你這條路上，不是另外開一條。</div>
     <div style="height:0.5px;background:#E6DAD1;margin:12px 0;"></div>
     <div id="result__r-weak3-title" style="font-size:14px;color:#6E4A3C;margin-bottom:4px;">專業肌肉的 3 塊小肌群——進館先解鎖第 1 塊</div>
-    <div id="result__r-weak3"><div style="display: flex; align-items: center; gap: 8px; padding: 5px 0px;"><div style="flex: 1 1 0%; font-size: 15px; color: rgb(90, 58, 42); font-weight: 500; display: flex; align-items: center; gap: 7px;">1　讓他放心<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.04em; border-radius: 20px; padding: 2px 8px; white-space: nowrap; color: rgb(255, 255, 255); background: rgb(84, 113, 141);">進館解鎖</span></div><div style="width: 64px; height: 7px; border-radius: 4px; background: rgb(240, 227, 219); overflow: hidden; flex: 0 0 auto;"><div style="height: 100%; border-radius: 4px; background: rgb(110, 140, 168); width: 0%;"></div></div><div style="font-size: 14px; color: rgb(110, 74, 60); width: 30px; text-align: right; font-variant-numeric: tabular-nums;">0</div></div><div style="display: flex; align-items: center; gap: 8px; padding: 5px 0px;"><div style="flex: 1 1 0%; font-size: 15px; color: rgb(90, 58, 42); font-weight: 500; display: flex; align-items: center; gap: 7px;">2　讓他釐清<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.04em; border-radius: 20px; padding: 2px 8px; white-space: nowrap; color: rgb(138, 114, 102); background: rgb(239, 230, 219);">會員解鎖</span></div><div style="width: 64px; height: 7px; border-radius: 4px; background: rgb(240, 227, 219); overflow: hidden; flex: 0 0 auto;"><div style="height: 100%; border-radius: 4px; background: rgb(110, 140, 168); width: 25%;"></div></div><div style="font-size: 14px; color: rgb(110, 74, 60); width: 30px; text-align: right; font-variant-numeric: tabular-nums;">25</div></div><div style="display: flex; align-items: center; gap: 8px; padding: 5px 0px;"><div style="flex: 1 1 0%; font-size: 15px; color: rgb(90, 58, 42); font-weight: 500; display: flex; align-items: center; gap: 7px;">3　讓他有感<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.04em; border-radius: 20px; padding: 2px 8px; white-space: nowrap; color: rgb(138, 114, 102); background: rgb(239, 230, 219);">會員解鎖</span></div><div style="width: 64px; height: 7px; border-radius: 4px; background: rgb(240, 227, 219); overflow: hidden; flex: 0 0 auto;"><div style="height: 100%; border-radius: 4px; background: rgb(110, 140, 168); width: 50%;"></div></div><div style="font-size: 14px; color: rgb(110, 74, 60); width: 30px; text-align: right; font-variant-numeric: tabular-nums;">50</div></div></div>
-    <div id="result__r-weak3-foot" style="font-size:14px;color:#8A7266;line-height:1.6;margin-top:8px;">進館先練解鎖的那一塊就好——不必三塊一起顧，更不必四大肌肉一起顧。</div>
+    <div id="result__r-weak3"><div style="display: flex; align-items: center; gap: 8px; padding: 5px 0px;"><div style="flex: 1 1 0%; font-size: 15px; color: rgb(90, 58, 42); font-weight: 500; display: flex; align-items: center; gap: 7px;">1　讓他放心<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.04em; border-radius: 20px; padding: 2px 8px; white-space: nowrap; color: rgb(255, 255, 255); background: rgb(84, 113, 141);">進館解鎖</span></div><div style="width: 64px; height: 7px; border-radius: 4px; background: rgb(240, 227, 219); overflow: hidden; flex: 0 0 auto;"><div style="height: 100%; border-radius: 4px; background: rgb(110, 140, 168); width: 15%;"></div></div><div style="font-size: 14px; color: rgb(110, 74, 60); width: 30px; text-align: right; font-variant-numeric: tabular-nums;">15</div></div><div style="display: flex; align-items: center; gap: 8px; padding: 5px 0px;"><div style="flex: 1 1 0%; font-size: 15px; color: rgb(90, 58, 42); font-weight: 500; display: flex; align-items: center; gap: 7px;">2　讓他釐清<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.04em; border-radius: 20px; padding: 2px 8px; white-space: nowrap; color: rgb(138, 114, 102); background: rgb(239, 230, 219);">會員解鎖</span></div><div style="width: 64px; height: 7px; border-radius: 4px; background: rgb(240, 227, 219); overflow: hidden; flex: 0 0 auto;"><div style="height: 100%; border-radius: 4px; background: rgb(110, 140, 168); width: 36%;"></div></div><div style="font-size: 14px; color: rgb(110, 74, 60); width: 30px; text-align: right; font-variant-numeric: tabular-nums;">36</div></div><div style="display: flex; align-items: center; gap: 8px; padding: 5px 0px;"><div style="flex: 1 1 0%; font-size: 15px; color: rgb(90, 58, 42); font-weight: 500; display: flex; align-items: center; gap: 7px;">3　讓他有感<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.04em; border-radius: 20px; padding: 2px 8px; white-space: nowrap; color: rgb(138, 114, 102); background: rgb(239, 230, 219);">會員解鎖</span></div><div style="width: 64px; height: 7px; border-radius: 4px; background: rgb(240, 227, 219); overflow: hidden; flex: 0 0 auto;"><div style="height: 100%; border-radius: 4px; background: rgb(110, 140, 168); width: 58%;"></div></div><div style="font-size: 14px; color: rgb(110, 74, 60); width: 30px; text-align: right; font-variant-numeric: tabular-nums;">58</div></div></div>
+    <div id="result__r-weak3-foot" style="font-size:14px;color:#8A7266;line-height:1.6;margin-top:8px;white-space:pre-line;">強項先開到最大，這一塊排在它後面——順序別反過來。
+進館先練解鎖的那一塊就好——
+不必三塊一起顧，更不必四大肌肉一起顧。</div>
   </div>
 
   <!-- 第五區：下一步。⚠️ 2026-09-01 老師拍板「分流取消」＝只留一個出口（進館）。
@@ -764,7 +947,10 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
        這顆鈕沒有 disabled 狀態：免費路人也要進得去，健身房那邊已改成
        「名單內、未開通 → member.html（會員模式）」，不再一律踢到 showcase。 -->
   <div class="card" style="background:#FDF6EF;border:0.5px solid #F0E3DB;">
-    <div id="result__r-cta-desc" style="font-size:15px;color:#6E4A3C;line-height:1.8;margin-bottom:1rem;">對方喜歡你也信你，但還不確定你是不是真的能解決——這一關過了，他才會指名找你。先練專業。</div>
+    <div id="result__r-cta-desc" style="font-size:15px;color:#6E4A3C;line-height:1.8;margin-bottom:1rem;white-space:pre-line;">你最順手的是「信任＋推進」——
+先把這兩塊用到滿，別分心去練跟這條路無關的東西。
+然後這條路會卡在同一個地方：專業肌肉。
+進館就先練那一塊，一次一塊。</div>
     <!-- 北極星句（2026-09-06 老師拍板：感召式成交——行動前先被理念感動，放錢鈕正前方）。
          句子＝金句庫（productkit 14§5）骨層主打第一句；#12 句庫挑完後可輪替。
          引號層同日拍板：只給品牌金句，大金引號＋署名（裝飾字符襯線、內文無襯線）。 -->
@@ -784,7 +970,7 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
 <section class="x-row" data-key="mapopen"><div class="x-left"><div class="x-cap"><b>畫面 5b｜MUSCLE MAP 展開</b><span>12 小塊：形狀是真的、分數糊掉＝進館才全開。這是 quiz 最大的鉤子。</span></div><div class="x-frame" data-key="mapopen"><div class="dq-blk">
     <div class="dq-cd">
       <div class="dq-sec">MUSCLE MAP · <b>影響力肌肉</b></div>
-      <div id="mapopen__bs-map"><div class="slw" style="--sg:21px;"><div class="slv"><span style="color:#8A7266;">50</span><span style="color:#8A7266;">75</span><span style="color:#54718D;">25</span><span style="color:#8A7266;">50</span></div><div class="srow"><div class="sl past" style="height:72px;--fh:120px;background:#F4E1D9;"></div><div class="sl past" style="height:96px;--fh:120px;background:#DCE7DE;"></div><div class="sl now" style="height:48px;--fh:120px;background:#6E8CA8;box-shadow:0 2px 8px #6E8CA844;"></div><div class="sl past" style="height:72px;--fh:120px;background:#F1E5CC;"></div></div><div class="slbl"><span class=""><i style="color:#AF5433;">ATTRACT</i>吸引</span><span class=""><i style="color:#5C7464;">TRUST</i>信任</span><span class=""><i style="color:#54718D;">PROFESSIONAL</i>專業</span><span class=""><i style="color:#8E682B;">IMPACT</i>推進</span></div></div><div class="dq-wallnote">實色＝先練這塊最有感・淡色＝已經量過・背後淡影＝這把尺的滿格。<br>0–100 ＝ 你在這把尺上已解鎖到哪，不是跟別人比的名次。</div><div class="dq-bshint">🔒 形狀是真的，分數鎖著——進影響力健身房才全開。</div><div class="dq-subrow"><div class="dq-sec" style="margin-bottom:8px;"><span style="color:#AF5433;">ATTRACT</span> · <b>吸引肌肉・3 小塊</b></div><div class="slw fog" style="--sg:16px;"><div class="slv"><span style="color:#8A7266;">50</span><span style="color:#8A7266;">75</span><span style="color:#8A7266;">25</span></div><div class="srow"><div class="sl past" style="height:53px;--fh:88px;background:#F4E1D9;"></div><div class="sl past" style="height:71px;--fh:88px;background:#F4E1D9;"></div><div class="sl past" style="height:36px;--fh:88px;background:#F4E1D9;"></div></div><div class="slbl"><span class=""><i style="color:#AF5433;">A1</i>讓他開口</span><span class=""><i style="color:#AF5433;">A2</i>讓他追問</span><span class=""><i style="color:#AF5433;">A3</i>讓他記得</span></div></div></div><div class="dq-subrow"><div class="dq-sec" style="margin-bottom:8px;"><span style="color:#5C7464;">TRUST</span> · <b>信任肌肉・3 小塊</b></div><div class="slw fog" style="--sg:19px;"><div class="slv"><span style="color:#8A7266;">75</span><span style="color:#8A7266;">100</span><span style="color:#8A7266;">50</span></div><div class="srow"><div class="sl past" style="height:71px;--fh:88px;background:#DCE7DE;"></div><div class="sl past" style="height:88px;--fh:88px;background:#DCE7DE;"></div><div class="sl past" style="height:53px;--fh:88px;background:#DCE7DE;"></div></div><div class="slbl"><span class=""><i style="color:#5C7464;">T1</i>讓他敢說</span><span class=""><i style="color:#5C7464;">T2</i>讓他交心</span><span class=""><i style="color:#5C7464;">T3</i>讓他當真</span></div></div></div><div class="dq-subrow"><div class="dq-sec" style="margin-bottom:8px;"><span style="color:#54718D;">PROFESSIONAL</span> · <b>專業肌肉・3 小塊</b></div><div class="slw fog" style="--sg:12px;"><div class="slv"><span style="color:#8A7266;">25</span><span style="color:#8A7266;">50</span><span style="color:#8A7266;"></span></div><div class="srow"><div class="sl past" style="height:36px;--fh:88px;background:#DDE6EE;"></div><div class="sl past" style="height:53px;--fh:88px;background:#DDE6EE;"></div><div class="sl past" style="height:18px;--fh:88px;background:#DDE6EE;"></div></div><div class="slbl"><span class=""><i style="color:#54718D;">P1</i>讓他釐清</span><span class=""><i style="color:#54718D;">P2</i>讓他有感</span><span class=""><i style="color:#54718D;">P3</i>讓他放心</span></div></div></div><div class="dq-subrow"><div class="dq-sec" style="margin-bottom:8px;"><span style="color:#8E682B;">IMPACT</span> · <b>推進肌肉・3 小塊</b></div><div class="slw fog" style="--sg:16px;"><div class="slv"><span style="color:#8A7266;">50</span><span style="color:#8A7266;">75</span><span style="color:#8A7266;">25</span></div><div class="srow"><div class="sl past" style="height:53px;--fh:88px;background:#F1E5CC;"></div><div class="sl past" style="height:71px;--fh:88px;background:#F1E5CC;"></div><div class="sl past" style="height:36px;--fh:88px;background:#F1E5CC;"></div></div><div class="slbl"><span class=""><i style="color:#8E682B;">I1</i>讓他想要</span><span class=""><i style="color:#8E682B;">I2</i>讓他敢要</span><span class=""><i style="color:#8E682B;">I3</i>讓他答應</span></div></div></div><button class="dq-walltg">收合 ▴</button></div>
+      <div id="mapopen__bs-map"><div class="slw" style="--sg:22px;"><div class="slv"><span style="color:#8A7266;">58</span><span style="color:#8A7266;">79</span><span style="color:#54718D;">36</span><span style="color:#8A7266;">58</span></div><div class="srow"><div class="sl past" style="height:80px;--fh:120px;background:#F4E1D9;"></div><div class="sl past" style="height:100px;--fh:120px;background:#CDEBDF;"></div><div class="sl now" style="height:59px;--fh:120px;background:#6E8CA8;box-shadow:0 2px 8px #6E8CA844;"></div><div class="sl past" style="height:80px;--fh:120px;background:#F1E5CC;"></div></div><div class="slbl"><span class=""><i style="color:#AF5433;">ATTRACT</i>吸引</span><span class=""><i style="color:#2D7B5B;">TRUST</i>信任</span><span class=""><i style="color:#54718D;">PROFESSIONAL</i>專業</span><span class=""><i style="color:#8E682B;">IMPACT</i>推進</span></div></div><div class="dq-wallnote">實色＝先練這塊最有感・淡色＝已經量過・背後淡影＝這把尺的滿格。<br>0–100 ＝ 你在這把尺上已解鎖到哪，不是跟別人比的名次。</div><div class="dq-bshint">🔒 形狀是真的，分數鎖著——進影響力健身房才全開。</div><div class="dq-subrow"><div class="dq-sec" style="margin-bottom:8px;"><span style="color:#AF5433;">ATTRACT</span> · <b>吸引肌肉・3 小塊</b></div><div class="slw fog" style="--sg:16px;"><div class="slv"><span style="color:#8A7266;">58</span><span style="color:#8A7266;">79</span><span style="color:#8A7266;">36</span></div><div class="srow"><div class="sl past" style="height:59px;--fh:88px;background:#F4E1D9;"></div><div class="sl past" style="height:73px;--fh:88px;background:#F4E1D9;"></div><div class="sl past" style="height:43px;--fh:88px;background:#F4E1D9;"></div></div><div class="slbl"><span class=""><i style="color:#AF5433;">A1</i>讓他開口</span><span class=""><i style="color:#AF5433;">A2</i>讓他追問</span><span class=""><i style="color:#AF5433;">A3</i>讓他記得</span></div></div></div><div class="dq-subrow"><div class="dq-sec" style="margin-bottom:8px;"><span style="color:#2D7B5B;">TRUST</span> · <b>信任肌肉・3 小塊</b></div><div class="slw fog" style="--sg:19px;"><div class="slv"><span style="color:#8A7266;">79</span><span style="color:#8A7266;">100</span><span style="color:#8A7266;">58</span></div><div class="srow"><div class="sl past" style="height:73px;--fh:88px;background:#CDEBDF;"></div><div class="sl past" style="height:88px;--fh:88px;background:#CDEBDF;"></div><div class="sl past" style="height:59px;--fh:88px;background:#CDEBDF;"></div></div><div class="slbl"><span class=""><i style="color:#2D7B5B;">T1</i>讓他敢說</span><span class=""><i style="color:#2D7B5B;">T2</i>讓他交心</span><span class=""><i style="color:#2D7B5B;">T3</i>讓他當真</span></div></div></div><div class="dq-subrow"><div class="dq-sec" style="margin-bottom:8px;"><span style="color:#54718D;">PROFESSIONAL</span> · <b>專業肌肉・3 小塊</b></div><div class="slw fog" style="--sg:13px;"><div class="slv"><span style="color:#8A7266;">36</span><span style="color:#8A7266;">58</span><span style="color:#8A7266;">15</span></div><div class="srow"><div class="sl past" style="height:43px;--fh:88px;background:#DDE6EE;"></div><div class="sl past" style="height:59px;--fh:88px;background:#DDE6EE;"></div><div class="sl past" style="height:29px;--fh:88px;background:#DDE6EE;"></div></div><div class="slbl"><span class=""><i style="color:#54718D;">P1</i>讓他釐清</span><span class=""><i style="color:#54718D;">P2</i>讓他有感</span><span class=""><i style="color:#54718D;">P3</i>讓他放心</span></div></div></div><div class="dq-subrow"><div class="dq-sec" style="margin-bottom:8px;"><span style="color:#8E682B;">IMPACT</span> · <b>推進肌肉・3 小塊</b></div><div class="slw fog" style="--sg:16px;"><div class="slv"><span style="color:#8A7266;">58</span><span style="color:#8A7266;">79</span><span style="color:#8A7266;">36</span></div><div class="srow"><div class="sl past" style="height:59px;--fh:88px;background:#F1E5CC;"></div><div class="sl past" style="height:73px;--fh:88px;background:#F1E5CC;"></div><div class="sl past" style="height:43px;--fh:88px;background:#F1E5CC;"></div></div><div class="slbl"><span class=""><i style="color:#8E682B;">I1</i>讓他想要</span><span class=""><i style="color:#8E682B;">I2</i>讓他敢要</span><span class=""><i style="color:#8E682B;">I3</i>讓他答應</span></div></div></div><button class="dq-walltg">收合 ▴</button></div>
       <!-- 分享降級（2026-09-15 老師：頁尾三顆鈕不利於下一步）：分享從頁尾的深色大卡
            收成這裡的一行連結——要傳出去的就是這張圖，放在圖旁邊比放在錢鈕旁邊合理，
            而且頁尾就只剩一顆錢鈕（CTA 三層系統：一頁一顆漸層鈕）。 -->
@@ -805,21 +991,37 @@ body.x-marks [data-edit]{outline-color:rgba(198,96,58,.38);}
       <div id="tie__r-ctx-sym" style="font-size:16px;font-weight:600;color:#4A1B0C;line-height:1.65;margin-bottom:8px;">他說「聽起來不錯」，回去就沒消息了。</div>
       <div id="tie__r-ctx-mis" style="font-size:14.5px;color:#6E4A3C;line-height:1.75;">多數人會把簡報做得更完整——但他回去沒消息，多半不是資訊不夠，是他沒把你講的接到自己身上。</div>
     </div>
-    <div style="font-size:14px;color:#6E4A3C;margin-bottom:6px;">練起這塊肌肉，CP 值最高</div>
-    <div id="tie__r-weak-name" style="font-size:17px;font-weight:600;color:#4A1B0C;margin-bottom:6px;">專業肌肉（讓他要找你）——現在先練這塊，最有感</div>
-    <div id="tie__r-weak-desc" style="font-size:15px;color:#6E4A3C;line-height:1.7;white-space:pre-line;">專業肌肉決定他會不會指名找你——他說「聽起來不錯」，但還不確定你能不能解決他的問題，就會回去想想，然後沒有然後。
+    <!-- 2026-11-27：這行從寫死的「練起這塊肌肉，CP 值最高」改成 id，因為下半張卡起改成
+         照年收分跑通／優化兩套（理由見 stageOf 的註解），兩套的小標不一樣。 -->
+    <div id="tie__r-weak-label" style="font-size:14px;color:#6E4A3C;margin-bottom:6px;">你現在最省力的兩步</div>
+    <!-- pre-line：兩套文案都在破折號前硬斷行，不讓瀏覽器自己折（優化版會折出孤字「上」）。 -->
+    <div id="tie__r-weak-name" style="font-size:17px;font-weight:600;color:#4A1B0C;margin-bottom:6px;white-space:pre-line;">先把「信任＋推進」開到最大
+——再練這條路上的專業肌肉</div>
+    <div id="tie__r-weak-desc" style="font-size:15px;color:#6E4A3C;line-height:1.7;white-space:pre-line;">第一步，把你最順手、也最愛做的那兩塊用到滿：
+① 對方本來就相信你這個人
+② 你聽懂他真正在乎的是什麼
+③ 你在結尾自然說出下一步，不拖
+④ 他答應了，而且真的去做
 
-你需要的是把你的本事，用他聽得懂的話說出來，讓他認定「這要問你」。</div>
+第二步，這條路跑起來之後，會一直卡在同一塊——
+專業肌肉。
+還沒跟上的那一塊有三種解法：
+交給別人做、讓系統做、自己學。
+你現在這個階段通常只剩第三條——自己學起來最快，
+而且要練的只有這一塊：
+它就長在你這條路上，不是另外開一條。</div>
     <div style="height:0.5px;background:#E6DAD1;margin:12px 0;"></div>
     <div id="tie__r-weak3-title" style="font-size:14px;color:#6E4A3C;margin-bottom:4px;">專業肌肉的 3 塊小肌群——有 2 塊一樣低，進館先解鎖 1 塊（你挑）</div>
-    <div id="tie__r-weak3"><div style="display: flex; align-items: center; gap: 8px; padding: 5px 0px;"><div style="flex: 1 1 0%; font-size: 15px; color: rgb(90, 58, 42); font-weight: 500; display: flex; align-items: center; gap: 7px;">讓他釐清<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.04em; border-radius: 20px; padding: 2px 8px; white-space: nowrap; color: rgb(255, 255, 255); background: rgb(84, 113, 141);">進館可選</span></div><div style="width: 64px; height: 7px; border-radius: 4px; background: rgb(240, 227, 219); overflow: hidden; flex: 0 0 auto;"><div style="height: 100%; border-radius: 4px; background: rgb(110, 140, 168); width: 0%;"></div></div><div style="font-size: 14px; color: rgb(110, 74, 60); width: 30px; text-align: right; font-variant-numeric: tabular-nums;">0</div></div><div style="display: flex; align-items: center; gap: 8px; padding: 5px 0px;"><div style="flex: 1 1 0%; font-size: 15px; color: rgb(90, 58, 42); font-weight: 500; display: flex; align-items: center; gap: 7px;">讓他放心<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.04em; border-radius: 20px; padding: 2px 8px; white-space: nowrap; color: rgb(255, 255, 255); background: rgb(84, 113, 141);">進館可選</span></div><div style="width: 64px; height: 7px; border-radius: 4px; background: rgb(240, 227, 219); overflow: hidden; flex: 0 0 auto;"><div style="height: 100%; border-radius: 4px; background: rgb(110, 140, 168); width: 0%;"></div></div><div style="font-size: 14px; color: rgb(110, 74, 60); width: 30px; text-align: right; font-variant-numeric: tabular-nums;">0</div></div><div style="display: flex; align-items: center; gap: 8px; padding: 5px 0px;"><div style="flex: 1 1 0%; font-size: 15px; color: rgb(90, 58, 42); font-weight: 500; display: flex; align-items: center; gap: 7px;">讓他有感<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.04em; border-radius: 20px; padding: 2px 8px; white-space: nowrap; color: rgb(138, 114, 102); background: rgb(239, 230, 219);">會員解鎖</span></div><div style="width: 64px; height: 7px; border-radius: 4px; background: rgb(240, 227, 219); overflow: hidden; flex: 0 0 auto;"><div style="height: 100%; border-radius: 4px; background: rgb(110, 140, 168); width: 50%;"></div></div><div style="font-size: 14px; color: rgb(110, 74, 60); width: 30px; text-align: right; font-variant-numeric: tabular-nums;">50</div></div></div>
-    <div id="tie__r-weak3-foot" style="font-size:14px;color:#8A7266;line-height:1.6;margin-top:8px;">分數一樣低就是一樣低，我們不幫你硬排名次——挑你比較常遇到那個場合的先練。一次一塊就好。</div>
+    <div id="tie__r-weak3"><div style="display: flex; align-items: center; gap: 8px; padding: 5px 0px;"><div style="flex: 1 1 0%; font-size: 15px; color: rgb(90, 58, 42); font-weight: 500; display: flex; align-items: center; gap: 7px;">讓他釐清<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.04em; border-radius: 20px; padding: 2px 8px; white-space: nowrap; color: rgb(255, 255, 255); background: rgb(84, 113, 141);">進館可選</span></div><div style="width: 64px; height: 7px; border-radius: 4px; background: rgb(240, 227, 219); overflow: hidden; flex: 0 0 auto;"><div style="height: 100%; border-radius: 4px; background: rgb(110, 140, 168); width: 15%;"></div></div><div style="font-size: 14px; color: rgb(110, 74, 60); width: 30px; text-align: right; font-variant-numeric: tabular-nums;">15</div></div><div style="display: flex; align-items: center; gap: 8px; padding: 5px 0px;"><div style="flex: 1 1 0%; font-size: 15px; color: rgb(90, 58, 42); font-weight: 500; display: flex; align-items: center; gap: 7px;">讓他放心<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.04em; border-radius: 20px; padding: 2px 8px; white-space: nowrap; color: rgb(255, 255, 255); background: rgb(84, 113, 141);">進館可選</span></div><div style="width: 64px; height: 7px; border-radius: 4px; background: rgb(240, 227, 219); overflow: hidden; flex: 0 0 auto;"><div style="height: 100%; border-radius: 4px; background: rgb(110, 140, 168); width: 15%;"></div></div><div style="font-size: 14px; color: rgb(110, 74, 60); width: 30px; text-align: right; font-variant-numeric: tabular-nums;">15</div></div><div style="display: flex; align-items: center; gap: 8px; padding: 5px 0px;"><div style="flex: 1 1 0%; font-size: 15px; color: rgb(90, 58, 42); font-weight: 500; display: flex; align-items: center; gap: 7px;">讓他有感<span style="font-size: 11px; font-weight: 700; letter-spacing: 0.04em; border-radius: 20px; padding: 2px 8px; white-space: nowrap; color: rgb(138, 114, 102); background: rgb(239, 230, 219);">會員解鎖</span></div><div style="width: 64px; height: 7px; border-radius: 4px; background: rgb(240, 227, 219); overflow: hidden; flex: 0 0 auto;"><div style="height: 100%; border-radius: 4px; background: rgb(110, 140, 168); width: 58%;"></div></div><div style="font-size: 14px; color: rgb(110, 74, 60); width: 30px; text-align: right; font-variant-numeric: tabular-nums;">58</div></div></div>
+    <div id="tie__r-weak3-foot" style="font-size:14px;color:#8A7266;line-height:1.6;margin-top:8px;white-space:pre-line;">強項先開到最大，這一塊排在它後面——順序別反過來。
+分數一樣低就是一樣低，我們不幫你硬排名次——
+挑你比較常遇到那個場合的先練。一次一塊就好。</div>
   </div></div></div><aside class="x-side"><div class="x-sh">在這裡寫你要怎麼改</div><textarea class="x-note" data-key="tie" placeholder="這一屏想改什麼？直接寫（自動存）"></textarea><div class="x-diff" data-key="tie"></div></aside></section>
 
 <script>
-/* 版本號綁畫面內容（4f312b3a）：index.html 一改、重跑產生器，key 就換，
+/* 版本號綁畫面內容（dfbc77a2）：index.html 一改、重跑產生器，key 就換，
    舊草稿不會蓋在對不上的新畫面上。 */
-var LSKEY = "cctdemo_4f312b3a";
+var LSKEY = "cctdemo_dfbc77a2";
 /* BUTTON 不排除——CTA 的字最需要改。抓下來的 DOM 已由產生器拔掉 onclick，點下去不會亂跑。 */
 var SKIP = new Set(["SCRIPT","STYLE","SVG","PATH","CIRCLE","LINE","POLYGON","INPUT","TEXTAREA","BR","OPTION","SELECT"]);
 var store = [];
@@ -890,7 +1092,7 @@ function refresh(){
 
 /* 匯出＝直接進剪貼簿的純文字，這樣可以貼回對話，不用再傳檔案 */
 function report(){
-  var lines = ["# quiz demo 修改（版本 4f312b3a）"];
+  var lines = ["# quiz demo 修改（版本 dfbc77a2）"];
   document.querySelectorAll(".x-row").forEach(function(row){
     var key = row.dataset.key;
     var title = row.querySelector(".x-cap b").textContent;
