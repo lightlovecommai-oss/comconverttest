@@ -140,8 +140,10 @@ html,body{font-family:"Noto Sans TC","PingFang TC",-apple-system,BlinkMacSystemF
    橫排薄片版（頻率量表時代）已退役——句子進了選項，一排放不下五句。 */
 .ladder{display:flex;flex-direction:column;gap:8px;}
 .lrow{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #E6DAD1;border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;width:100%;}
-.lbar{height:22px;border-radius:5px;background:#fff;border:2px solid #9C8879;flex-shrink:0;transform:skewX(var(--skew));transition:background .15s,border-color .15s,box-shadow .15s;}
-.lrow:active .lbar{transform:skewX(var(--skew)) translateY(2px);}
+/* .lbar（選項前那條由窄到寬的斜切薄片）2026-11-27 老師拿掉：「那個框框其實應該要表現強弱，
+   但對客戶來說，其實不明所以」。它要成立得先知道五個選項是一把有方向的尺，而受測者第一次
+   看到只覺得是裝飾。選中狀態改由描邊＋底色淡染表示（lrow 的 inline style）。
+   ⚠️ 強弱不是不講了，是不靠圖形講——選項本身由淺到深排序就是那把尺。 */
 .ltxt{font-size:15.5px;color:#5A3A2A;line-height:1.5;}
 .lrow.sel .ltxt{color:#4A1B0C;font-weight:500;}
 .qlabel{display:inline-block;font-size:14px;background:#F0E3DB;color:#993C1D;border-radius:8px;padding:2px 8px;margin-bottom:8px;}
@@ -423,7 +425,15 @@ applyFontScale_(fontScaleNow_());
        ②「意思到了就算」＝擋字面派。題目裡的引號台詞是為了畫面感，字面派沒聽過那一句就選低分＝系統性低估。
          這句話放這裡一次就好，不要每題加註，否則題目又被撐長。
        ③「想不出實例就選最低」＝擋灌水。全 12 題正向計分，不擋會整體墊高。 -->
-  <div id="q-hint" style="display:none;font-size:13.5px;color:#8A7266;line-height:1.7;margin:-6px 0 14px;">你遇到這種場合時，對方最常走到哪一步？挑最接近的那一句，不必一模一樣；真的沒遇過就選第一句。</div>
+  <!-- ⭐ 2026-11-27 老師：「指向性不夠強……其實要框定在一個成交的場景裡面」。
+       舊句是「你遇到**這種場合**時」＝允許每題換一個人、換一個場合去回想，12 題可以是
+       12 個不同的人，答案之間不可比——顆粒粗、容易同分有一半是這裡來的。
+       改成全程錨在**同一個對象、同一段成交過程**。
+       ⚠️ 這不是退回 09-07 作廢的「錨定某次談話」：那條被否決是因為 12 題題幹不可能同一次談話，
+          而一段成交過程本來就跨週（A3 隔一兩個禮拜、T3 你答應過他一件事），兩者不衝突。
+       ⚠️ 寫「想成交、想影響的人」而不只寫「客戶」：189 筆真資料裡 93% 有自己的客戶，
+          但選「職場與家人」那 6% 也要答得下去，而且 0907 起這份測驗的訴求是影響力不是變現。 -->
+  <div id="q-hint" style="display:none;font-size:13.5px;color:#8A7266;line-height:1.7;margin:-6px 0 14px;">整份測驗請想著<b style="color:#6E4A3C;">同一個對象</b>——一個你想成交、想影響的人，從第一次見面到他點頭的那整段過程。挑他最常走到的那一步，不必一模一樣；真的沒遇過就選第一句。</div>
   <div id="opts-wrap"></div>
   <!-- 2026-09-11「選了就走」改版：下一題鈕退役，點選項即前進，只留回頭路 -->
   <button class="qprev hide" id="btn-prev">← 上一題</button>
@@ -514,7 +524,7 @@ applyFontScale_(fontScaleNow_());
     <div style="height:0.5px;background:#E6DAD1;margin:12px 0;"></div>
     <div id="r-weak3-title" style="font-size:14px;color:#6E4A3C;margin-bottom:4px;"></div>
     <div id="r-weak3"></div>
-    <div id="r-weak3-foot" style="font-size:14px;color:#8A7266;line-height:1.6;margin-top:8px;"></div>
+    <div id="r-weak3-foot" style="font-size:14px;color:#8A7266;line-height:1.6;margin-top:8px;white-space:pre-line;"></div>
   </div>
 
   <!-- 第五區：下一步。⚠️ 2026-09-01 老師拍板「分流取消」＝只留一個出口（進館）。
@@ -522,7 +532,7 @@ applyFontScale_(fontScaleNow_());
        這顆鈕沒有 disabled 狀態：免費路人也要進得去，健身房那邊已改成
        「名單內、未開通 → member.html（會員模式）」，不再一律踢到 showcase。 -->
   <div class="card" style="background:#FDF6EF;border:0.5px solid #F0E3DB;">
-    <div id="r-cta-desc" style="font-size:15px;color:#6E4A3C;line-height:1.8;margin-bottom:1rem;"></div>
+    <div id="r-cta-desc" style="font-size:15px;color:#6E4A3C;line-height:1.8;margin-bottom:1rem;white-space:pre-line;"></div>
     <!-- 北極星句（2026-09-06 老師拍板：感召式成交——行動前先被理念感動，放錢鈕正前方）。
          句子＝金句庫（productkit 14§5）骨層主打第一句；#12 句庫挑完後可輪替。
          引號層同日拍板：只給品牌金句，大金引號＋署名（裝飾字符襯線、內文無襯線）。 -->
@@ -608,15 +618,20 @@ var QS=[
        不為了讓一對多也答得了而把題目寫成空話。
        2026-11-26 起量的不是頻率而是**最常走到的那一步**——受測者從他真的有的情境去回想就好。
      ⚠️ 場景 ≠ 技巧：場景答「什麼時候」，技巧答「你要怎麼做」。只准寫前者。
+     ⭐ 2026-11-27 老師：「指向性不夠強……要框定在一個成交的場景裡面」。做法是把 12 題
+        全錨在**同一個對象、同一段成交過程**（錨點句在 q-hint，理由寫在那裡），題幹裡的人
+        一律用「他」指同一個人——A1 從「剛認識、還不熟的場合」改「第一次見到他」、
+        A2 從「別人問」改「他問你」、A3 從「再見到面」改「再見到他」、T1 補上「聊到一半」。
+        ⚠️ 五個選項（反應階梯）一個字都沒動：要換的是「在回想誰」，不是他的反應長什麼樣。
      ⚠️ 信度／效度沒動到的地方：12 個構念、muscle 鍵、1–5 刻度、交錯出題順序都不變；
         一題一個可觀察指標，不要再塞第二個行為進去（會變雙管題，信度殺手）。 */
-  {text:"剛認識、還不熟的場合，你先開了口——",dim:"A",muscle:"A1",label:"吸引肌肉｜讓他開口",opts:[
+  {text:"第一次見到他、還不熟，你先開了口——",dim:"A",muscle:"A1",label:"吸引肌肉｜讓他開口",opts:[
     "他禮貌回一句就停了，然後安靜",
     "他會回話，但話題都是我在找、他在接",
     "他開始問我問題，換他丟話題",
     "他主動講到自己的事：在忙什麼、最近怎樣",
     "他說「加個 LINE」「下次再聊」"]},
-  {text:"你講了自己還沒做到的事、還在怕的事之後——",dim:"T",muscle:"T1",label:"信任肌肉｜讓他敢說",opts:[
+  {text:"聊到一半，你講了自己還沒做到的事、還在怕的事——",dim:"T",muscle:"T1",label:"信任肌肉｜讓他敢說",opts:[
     "他安慰我一句，自己的事沒提",
     "他說「我也差不多」，停在這一句",
     "他講出他也在卡的事，講得籠統",
@@ -635,7 +650,7 @@ var QS=[
     "他自己描述那個樣子：「那我就可以⋯⋯」",
     "他問「那我要怎麼開始？」"]},
 
-  {text:"別人問「你在做什麼？」你回答完——",dim:"A",muscle:"A2",label:"吸引肌肉｜讓他追問",opts:[
+  {text:"他問你「你是做什麼的？」你回答完——",dim:"A",muscle:"A2",label:"吸引肌肉｜讓他追問",opts:[
     "他點頭說「喔喔」，話題就過去了",
     "他說「聽起來不錯」，然後換別的講",
     "他追問細節：「然後呢？」「你怎麼做到的？」",
@@ -660,7 +675,7 @@ var QS=[
     "他把顧慮一條一條攤出來，問我怎麼解",
     "他講出最後那個關卡：要跟誰商量、在怕什麼"]},
 
-  {text:"隔一兩個禮拜再見到面——",dim:"A",muscle:"A3",label:"吸引肌肉｜讓他記得",opts:[
+  {text:"隔一兩個禮拜再見到他——",dim:"A",muscle:"A3",label:"吸引肌肉｜讓他記得",opts:[
     "他想不起來我是做什麼的",
     "他記得見過我，講不出我在做什麼",
     "他說得出我做什麼：「你是做⋯⋯的那位」",
@@ -852,15 +867,12 @@ function mk(tag,cls,txt){
    advTimer 同時是防連點鎖：計時中再點不動作，不會一次跳兩題。 */
 var advTimer=null;
 var tapLockUntil=0;               // 換題後 250ms 內不收點擊——防手快連點誤答下一題
-var DEG_SIZES=[14,25,36,47,58];   // 5 片薄片由窄到寬＝對方反應由淺到深（等差，別憑感覺調）
 /* 選中／沒選中的上色收在一處，初次渲染跟點擊後才不會走兩套。
-   沒選＝中性描邊（灰階打底），選中＝當題肌肉色點名，整排只有一片有顏色。
-   I 例外：原版金 #C99A4E 不鋪實色（品牌紅線），改淡底＋深版描邊。 */
-function paintDeg(el,on,dim){
-  /* #9C8879＝3.38:1，可點元件的邊界要過 WCAG 1.4.11 的 3:1，別再調淡 */
-  if(!on){ el.style.background="#fff"; el.style.borderColor="#9C8879"; el.style.boxShadow="none"; return; }
-  if(dim==="I"){ el.style.background="#F1E5CC"; el.style.borderColor="#8E682B"; el.style.boxShadow="none"; }
-  else{ var c=DIMS[dim].color; el.style.background=c; el.style.borderColor=c; el.style.boxShadow="0 3px 10px "+c+"55"; }
+   2026-11-27 薄片拿掉後改塗整列：沒選＝白底淡描邊，選中＝當題肌肉色描邊＋同色淡底。
+   I 例外：原版金 #C99A4E 不鋪實色（品牌紅線），但這裡本來就只鋪淡底，四維同一套即可。 */
+function paintRow(el,on,dim){
+  if(!on){ el.style.background="#fff"; el.style.borderColor="#E6DAD1"; return; }
+  el.style.background=DIMS[dim].color+"1A"; el.style.borderColor=DIMS[dim].textColor;
 }
 /* 倒數中改點別的選項＝改答案＋重新倒數（不鎖死）；回傳 false 表示這次點擊要忽略 */
 function tapOk(){
@@ -912,18 +924,13 @@ function renderQ(){
     q.opts.forEach(function(o,i){
       var b=document.createElement("button");
       b.className="lrow"+(ans[cur]===i?" sel":"");
-      var bar=mk("span","lbar");
-      bar.style.width=DEG_SIZES[i]+"px";
-      paintDeg(bar,ans[cur]===i,q.dim);
-      if(ans[cur]===i) b.style.borderColor=DIMS[q.dim].textColor;
-      b.appendChild(bar);
+      paintRow(b,ans[cur]===i,q.dim);
       b.appendChild(mk("span","ltxt",o));
       b.onclick=function(){
         if(!tapOk()) return;
         row.querySelectorAll(".lrow").forEach(function(el,idx){
           el.classList.toggle("sel",idx===i);
-          el.style.borderColor=idx===i?DIMS[q.dim].textColor:"";
-          paintDeg(el.querySelector(".lbar"),idx===i,q.dim);
+          paintRow(el,idx===i,q.dim);
         });
         pickAnswer(i);
       };
@@ -1095,19 +1102,31 @@ function renderResult(){
   /* 第三區（強項組合路徑）2026-09-05【果-4】下架——文案留在 atpi-core.js COMBO_PATH，之後進 Email 報告。 */
 
   /* 第四區：下一步。⭐ 2026-11-27 起**照年收分兩套**（為什麼要分、為什麼 L2 算跑通，見 stageOf）。
-       run（跑通，≤120 萬，七成的人）＝走最強兩維那一條：小標講路徑、內文用 COMBO_PATH.flow
-         的四步（那是老師 09-08 拍板過的路徑文案，不另外編一份），弱項明說「先繞過」。
-       opt（優化，120 萬以上）＝維持 9 月版的「補第三塊」，只把用語對齊手冊的「第三維」。
+     🔴 跑通版的邏輯 2026-11-27 老師當天更正過一次，更正前後差很多，別照第一版改回去：
+        ❌ 第一版我寫成「走最強兩維，另外兩塊先繞過」，三塊小肌群也改列最強那一維。
+        ✅ 老師原話：「先把自己喜歡做的事情，先讓他看到，盡可能最大化發揮，但發揮了之後，
+           就要進到自己的弱項……所以邏輯應該是，先把甜蜜變現路徑裡面，盡可能換成自己愛的
+           事情、自己強項路徑，再針對路徑專門補弱，因為要做離錢最近的事情。」
+        ＝**兩步，不是二選一**：①強項開到最大 ②針對這條路徑補那一塊。繞過的是「跟這條路
+           無關的弱項」，不是全部弱項。所以兩套都列最弱那一維的三塊，差別在講法與順序。
+        附帶好處：第一版列最強維會出現「100 分＋會員解鎖」這種滿格卻標著鎖的怪組合，改回來就沒了。
+     🆕 弱項三解法（同日老師定）：①交給別人做 ②讓系統做 ③自己學。跑通階段通常得自己學
+        （還沒有人可以分、也還沒有系統），所以跑通版要把這句講出來——它同時回答了
+        「為什麼現在要自己練」。真相已同步進 productkit《10-ATPI導航手冊》§5。
      ⚠️ 兩套共用同一組 DOM（r-weak-*），不要為了分流複製一份 HTML 區塊出來——
         複製出來的那份遲早只有一邊會被改到。
-     ⚠️ 上面那個症狀＋誤區框（renderCtx）照舊掛最弱維，兩套都不動：它講的是「你現在看到的畫面」
-        跟「多數人會怎麼修」，對跑通期反而更對位——誤區就是去補弱，解法才是走最強那條。 */
-  var focusDim=(stage==="run")?sk:wk;   /* 下面那三塊小肌群要列哪一維：跑通看最強、優化看最缺 */
+     ⚠️ 上面那個症狀＋誤區框（renderCtx）照舊掛最弱維，兩套都不動。 */
+  var focusDim=wk;   /* 三塊小肌群兩套都列最弱那一維——跑通也要補，只是順序在強項之後 */
   var nm=function(k){return DIMS[k].name.replace("肌肉","");};
   if(stage==="run"){
-    document.getElementById("r-weak-label").textContent="你現在最省力的一步";
-    document.getElementById("r-weak-name").textContent="把「"+nm(sk)+"＋"+nm(sk2)+"」這條路先跑通\n——另外兩塊先繞過";
-    document.getElementById("r-weak-desc").textContent=g.combo.flow;
+    document.getElementById("r-weak-label").textContent="你現在最省力的兩步";
+    document.getElementById("r-weak-name").textContent="先把「"+nm(sk)+"＋"+nm(sk2)+"」開到最大\n——再練這條路上的"+DIMS[wk].name;
+    document.getElementById("r-weak-desc").textContent=
+      "第一步，把你最順手、也最愛做的那兩塊用到滿：\n"+g.combo.flow
+     /* 斷行是手動的：這幾句讓瀏覽器自己折會掉出孤字（「肉。」「學。」）。 */
+     +"\n\n第二步，這條路跑起來之後，會一直卡在同一塊——\n"+DIMS[wk].name+"。\n"
+     +"還沒跟上的那一塊有三種解法：\n交給別人做、讓系統做、自己學。\n"
+     +"你現在這個階段通常只剩第三條——自己學起來最快，\n而且要練的只有這一塊：\n它就長在你這條路上，不是另外開一條。";
   }else{
     /* 用語：手冊的優化心法原話是「定位這條路徑最缺的第三維，針對補那一格」，但「缺」「補」
        是對外赤字語言禁用字，所以畫面上改成正向講法，意思不動。 */
@@ -1130,17 +1149,15 @@ function renderResult(){
   var wkMuscles=musclesOfDim(focusDim).slice().sort(function(a,b){return (muscleScores[a]||0)-(muscleScores[b]||0);});
   var lowest=muscleScores[wkMuscles[0]]||0;
   var tiedN=wkMuscles.filter(function(m){return (muscleScores[m]||0)-lowest<1;}).length;
-  /* 平手文案分兩套：跑通版列的是他**最強**那一維，三塊常常一起滿分，
-     沿用「一樣低」會變成在罵他最強的地方。 */
   document.getElementById("r-weak3-title").textContent=tiedN>1
-    ? d.name+"的 3 塊小肌群——有 "+tiedN+" 塊"+(stage==="run"?"分數一樣":"一樣低")+"，進館先解鎖 1 塊（你挑）"
+    ? d.name+"的 3 塊小肌群——有 "+tiedN+" 塊一樣低，進館先解鎖 1 塊（你挑）"
     : d.name+"的 3 塊小肌群——進館先解鎖第 1 塊";
-  /* 跑通版多一句前導：這三塊是他「最強那一維」裡面的，不講清楚會被讀成「你這裡也不行」。
-     講法是全貌感那套——整條路已經走了一段，只差一格沒打開（別寫成還缺多少）。 */
-  document.getElementById("r-weak3-foot").textContent=(stage==="run"?"這三塊是你最強那一維裡面的——這條路你已經走了一段，先打開一格，整條就順了。":"")
+  /* 跑通版多一句前導把「順序」再講一次——這張卡最容易被讀成「叫我去補弱」，
+     而老師的規則是強項先開到最大、這一塊排在它後面。 */
+  document.getElementById("r-weak3-foot").textContent=(stage==="run"?"強項先開到最大，這一塊排在它後面——順序別反過來。\n":"")
    +(tiedN>1
-    ? (stage==="run"?"分數一樣就是一樣，我們不幫你硬排名次":"分數一樣低就是一樣低，我們不幫你硬排名次")+"——挑你比較常遇到那個場合的先練。一次一塊就好。"
-    : "進館先練解鎖的那一塊就好——不必三塊一起顧，更不必四大肌肉一起顧。");
+    ? "分數一樣低就是一樣低，我們不幫你硬排名次——\n挑你比較常遇到那個場合的先練。一次一塊就好。"
+    : "進館先練解鎖的那一塊就好——\n不必三塊一起顧，更不必四大肌肉一起顧。");
   var w3=document.getElementById("r-weak3");
   w3.innerHTML="";
   wkMuscles.forEach(function(mkey,i){
@@ -1168,10 +1185,11 @@ function renderResult(){
     row.appendChild(n); row.appendChild(bar); row.appendChild(v);
     w3.appendChild(row);
   });
-  /* 出口文案也跟著分流：跑通期不能用 CTA_DESC（那四句全是「先練你最弱的」）。
-     跑通版按最強兩維組句，不用查表——四維兩兩組合有六種，另外寫六句只會跟 COMBO_PATH 重疊。 */
+  /* 出口文案也跟著分流：跑通版要同時說完兩步（強項開到最大→再練這一塊），
+     CTA_DESC 那四句只有後半。按最強兩維組句，不另外寫六句（會跟 COMBO_PATH 重疊）。 */
   document.getElementById("r-cta-desc").textContent=(stage==="run")
-    ? "你最強的是「"+nm(sk)+"＋"+nm(sk2)+"」——這條路你已經走了一段，差的不是再多學兩套方法，是把這條路上還沒打開的那一格練起來。進館先練那一塊，另外兩塊等這條跑順了再回來。"
+    /* 斷行手動放：讓瀏覽器自己折會把「推進肌肉」拆成「推／進肌肉」。 */
+    ? "你最順手的是「"+nm(sk)+"＋"+nm(sk2)+"」——\n先把這兩塊用到滿，別分心去練跟這條路無關的東西。\n然後這條路會卡在同一個地方："+DIMS[wk].name+"。\n進館就先練那一塊，一次一塊。"
     : CTA_DESC[wk];
 
   document.getElementById("linesave-wrap").style.display=(!userId&&liffReady)?"block":"none";
