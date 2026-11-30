@@ -41,7 +41,8 @@ META = {
                 "12 小塊：形狀是真的、分數糊掉＝進館才全開。這是 quiz 最大的鉤子。"),
     "tie":     ("畫面 5c｜結果頁・平手版（同一張卡的另一種狀態）",
                 "上面那張是「三塊分數分得開」的樣子。這張是同分時的樣子：不編號、不硬排名次，"
-                "兩塊都掛「進館可選」，讓他自己挑。一題 1–5 整數，同分是常態不是例外。"),
+                "兩塊都掛「進館可選」，讓他自己挑。一題只有 4 階，同分是常態不是例外"
+                "（165 筆真實作答裡 80% 的人至少有兩維同分，而且是底層真的一樣，不是四捨五入）。"),
 }
 
 # ── 1. 造一支會自己把每屏 DOM 吐出來的臨時檔 ─────────────────────────────────
@@ -75,13 +76,20 @@ window.addEventListener("load", function(){ setTimeout(function(){
 
     grab("form", "#s-form .wrap");
 
-    /* 結果頁示意樣本：給 12 小肌群 1–5 的原始分，其餘一律走正式公式算出來，
-       不要手填 scores——手填就會跟公式漂掉。 */
-    var SAMPLE = { A:3, T:4, P:2, I:3 };
+    /* 結果頁示意樣本：給 12 小肌群原始分，其餘一律走正式公式算出來，
+       不要手填 scores——手填就會跟公式漂掉。
+       ⚠️ 2026-11-27 起只有 4 個合法分值（1.5/3/4/5＝RUNGS），不能再隨便寫 2。
+          這裡直接寫「第幾階」，避免生出受測者不可能拿到的分數。
+          四維故意排成互不相同（P 最弱），示意的是「分得開」那一種；
+          平手版在下面另外做一次（真實母體裡 80% 的人是平手，不是這一張）。 */
+    var RUNGS = [1.5, 3, 4, 5];
+    /* 四維 mean 互不相同（P 最弱），且 P 底下 3 塊小肌群也互不相同——
+       否則主結果頁就自己長成平手版，下面那張平手卡會變成重複的一張。 */
+    var SAMPLE_RUNG = { A:[2,1,1], T:[3,2,2], P:[0,1,2], I:[3,1,1] };
     muscleScores = {};
     DORD.forEach(function(k){
       musclesOfDim(k).forEach(function(m, idx){
-        muscleScores[m] = Math.min(5, Math.max(1, SAMPLE[k] + (idx === 1 ? 1 : (idx === 2 ? -1 : 0))));
+        muscleScores[m] = RUNGS[SAMPLE_RUNG[k][idx]];
       });
     });
     var dim = dimFromMuscles(muscleScores);
@@ -98,11 +106,14 @@ window.addEventListener("load", function(){ setTimeout(function(){
 
     /* 平手版：示意樣本剛好三塊分得開，所以看不到平手的樣子。
        這裡把最弱那維的其中兩塊壓成同分再 render 一次，只抓那張卡。 */
-    var wkDim = getCombo(scores).wk;
+    var wkDim = qCombo().wk;   /* 跟結果頁走同一支（帶母體常模），否則抓到的卡會是另一維 */
     var wm = musclesOfDim(wkDim).slice().sort(function(a,b){ return muscleScores[a] - muscleScores[b]; });
-    /* 做成「兩塊平手、第三塊分得開」＝最常見的樣子。三塊全平會看不到並列與未解鎖同時出現。 */
+    /* 做成「兩塊平手、第三塊分得開」＝最常見的樣子。三塊全平會看不到並列與未解鎖同時出現。
+       第三塊要往上推時只能落在合法階上（RUNGS），不要用 +2 生出 3.5 這種不存在的分數。 */
     muscleScores[wm[1]] = muscleScores[wm[0]];
-    if (muscleScores[wm[2]] - muscleScores[wm[0]] < 1) muscleScores[wm[2]] = Math.min(5, muscleScores[wm[0]] + 2);
+    if (muscleScores[wm[2]] - muscleScores[wm[0]] < 1) {
+      muscleScores[wm[2]] = RUNGS[Math.min(RUNGS.length - 1, RUNGS.indexOf(muscleScores[wm[0]]) + 2)];
+    }
     renderResult();
     drawRadar();
     out.push({ key:"tie", html: document.getElementById("r-weak3").closest(".card").outerHTML, extra:{} });
@@ -160,7 +171,7 @@ def build():
             title = "畫面 3-%s｜第 %s 題（共 %d 題）" % (n, n, sum(1 for x in boards if x["key"].startswith("q")))
             sub = b["extra"].get("label", "")
             if b["extra"].get("muscle"):
-                sub += "・肌肉題（1–5 錨點，選了就自動前進）"
+                sub += "・肌肉題（4 階反應階梯，選了就自動前進）"
             else:
                 sub += "・不計分"
         else:

@@ -135,9 +135,9 @@ html,body{font-family:"Noto Sans TC","PingFang TC",-apple-system,BlinkMacSystemF
    ⚠️ 舊版是「等寬格子裡放不等大的圓」：格子等寬、圓越大，圓與圓的邊緣間距就越窄，
    看起來左鬆右緊＝距離很怪。改成等寬薄片＋固定 gap，間距從頭到尾一樣。
    右邊 19px＝最高片 88px 的斜角呼吸位（88×tan12°）。
-   點擊區＝整欄（寬約 1/5、高 ≥56px），比原本 52px 的圓好點很多。 */
-/* 反應階梯：五列由淺到深，左邊的斜切薄片越寬＝對方走得越遠（薄片語言照 §3.9）。
-   橫排薄片版（頻率量表時代）已退役——句子進了選項，一排放不下五句。 */
+   點擊區＝整欄（整列寬、高 ≥56px），比原本 52px 的圓好點很多。 */
+/* 反應階梯：由淺到深排，越下面＝對方走得越遠。2026-11-27 起四列（併底兩階，見 QS 註解）。
+   橫排薄片版（頻率量表時代）已退役——句子進了選項，一排放不下四句。 */
 .ladder{display:flex;flex-direction:column;gap:8px;}
 .lrow{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #E6DAD1;border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;width:100%;}
 /* .lbar（選項前那條由窄到寬的斜切薄片）2026-11-27 老師拿掉：「那個框框其實應該要表現強弱，
@@ -622,80 +622,75 @@ var QS=[
         全錨在**同一個對象、同一段成交過程**（錨點句在 q-hint，理由寫在那裡），題幹裡的人
         一律用「他」指同一個人——A1 從「剛認識、還不熟的場合」改「第一次見到他」、
         A2 從「別人問」改「他問你」、A3 從「再見到面」改「再見到他」、T1 補上「聊到一半」。
-        ⚠️ 五個選項（反應階梯）一個字都沒動：要換的是「在回想誰」，不是他的反應長什麼樣。
-     ⚠️ 信度／效度沒動到的地方：12 個構念、muscle 鍵、1–5 刻度、交錯出題順序都不變；
+        ⚠️ 當時五個選項（反應階梯）一個字都沒動：要換的是「在回想誰」，不是他的反應長什麼樣。
+     ⭐ 2026-11-27（同日後半）老師：「5 選 1 太難了，變成 4 選 1」。做法＝**併底兩階**，
+        不是砍掉一階、也不是重寫階梯。原本①②都在講「他沒接住」，差別小到受測者分不出
+        （T2 的「他答我問的那一句就結束」vs「他照著我問的回，不多也不少」是同一件事），
+        合成一句反而更好答。真資料驗證：併底後分布 [34,28,28,11]%、與原始 5 階的相關
+        r=0.958；若改成併頂則變成 [12,19,28,39]% 的天花板效應，所以不併頂。
+        ⚠️ 選項值不是 1/2/3/4——合併後的底階取舊①②中點＝**1.5/3/4/5**（見 calcScores）。
+           若改成等距 1/2.33/3.67/5，已解鎖影響力平均會飄 +105 分，2026-11-26 調好的 γ 全毀。
+     ⚠️ 信度／效度沒動到的地方：12 個構念、muscle 鍵、錨點上緣（1–5 尺）、交錯出題順序都不變；
         一題一個可觀察指標，不要再塞第二個行為進去（會變雙管題，信度殺手）。 */
   {text:"第一次見到他、還不熟，你先開了口——",dim:"A",muscle:"A1",label:"吸引肌肉｜讓他開口",opts:[
-    "他禮貌回一句就停了，然後安靜",
-    "他會回話，但話題都是我在找、他在接",
+    "他禮貌回一句，話題都是我在找、他在接",
     "他開始問我問題，換他丟話題",
     "他主動講到自己的事：在忙什麼、最近怎樣",
     "他說「加個 LINE」「下次再聊」"]},
   {text:"聊到一半，你講了自己還沒做到的事、還在怕的事——",dim:"T",muscle:"T1",label:"信任肌肉｜讓他敢說",opts:[
-    "他安慰我一句，自己的事沒提",
-    "他說「我也差不多」，停在這一句",
+    "他安慰我一句「我也差不多」，自己的事沒提",
     "他講出他也在卡的事，講得籠統",
     "他講出具體那一件：卡多久、卡在哪一步",
     "他說「這件事我沒跟別人講過」"]},
   {text:"他講完他卡住的地方，你回應之後——",dim:"P",muscle:"P1",label:"專業肌肉｜讓他釐清",opts:[
-    "他說「嗯⋯⋯是啊」，話題就淡掉",
-    "他說「有道理」，但沒再往下",
+    "他說「有道理」，但沒再往下，話題就淡掉",
     "他說「對，就是這個」",
     "他自己把現況跟想要的樣子講出來，帶數字",
     "他自己說出真正卡住那一點，那是他原本沒講的"]},
   {text:"這場聊完之後——",dim:"I",muscle:"I1",label:"推進肌肉｜讓他想要",opts:[
-    "他說「我再想想」",
-    "他稱讚這件事不錯，沒講到自己",
+    "他說「我再想想」，沒講到自己",
     "他說「我也想要那樣」",
     "他自己描述那個樣子：「那我就可以⋯⋯」",
     "他問「那我要怎麼開始？」"]},
 
   {text:"他問你「你是做什麼的？」你回答完——",dim:"A",muscle:"A2",label:"吸引肌肉｜讓他追問",opts:[
-    "他點頭說「喔喔」，話題就過去了",
-    "他說「聽起來不錯」，然後換別的講",
+    "他說「喔喔，聽起來不錯」，然後換別的講",
     "他追問細節：「然後呢？」「你怎麼做到的？」",
     "他把自己接上來問：「那我這種情況也可以嗎？」",
     "他說要介紹一個人給我，或約時間再聊這件事"]},
   {text:"你問了他一個問題之後——",dim:"T",muscle:"T2",label:"信任肌肉｜讓他交心",opts:[
-    "他答我問的那一句，就結束了",
     "他照著我問的回，不多也不少",
     "他回答完自己補了背景",
     "他講出我沒問到的事：別的人、別的擔心",
     "他講到停不下來，最後說「怎麼跟你講這麼多」"]},
   {text:"你當場做一次給他看——",dim:"P",muscle:"P2",label:"專業肌肉｜讓他有感",opts:[
-    "他看完說「嗯，了解」",
-    "他說「聽起來很厲害」",
+    "他看完說「了解」「聽起來很厲害」",
     "他說「這真的有用」",
     "他當場自己試一次",
     "他試完說「這個我要用」，問我怎麼學"]},
   {text:"談到要不要做、要不要買的時候——",dim:"I",muscle:"I2",label:"推進肌肉｜讓他敢要",opts:[
-    "他說「再看看」，就沒下文",
-    "他說有興趣，顧慮沒講",
+    "他說有興趣、再看看，顧慮沒講",
     "他講出一個顧慮：錢、時間、還在猶豫什麼",
     "他把顧慮一條一條攤出來，問我怎麼解",
     "他講出最後那個關卡：要跟誰商量、在怕什麼"]},
 
   {text:"隔一兩個禮拜再見到他——",dim:"A",muscle:"A3",label:"吸引肌肉｜讓他記得",opts:[
-    "他想不起來我是做什麼的",
-    "他記得見過我，講不出我在做什麼",
+    "他記得見過我，但講不出我在做什麼",
     "他說得出我做什麼：「你是做⋯⋯的那位」",
     "他講得出我故事裡那一段：以前卡在哪、後來怎麼翻的",
     "他在別人面前用一句話把我介紹出去"]},
   {text:"你答應過他一件事，後來——",dim:"T",muscle:"T3",label:"信任肌肉｜讓他當真",opts:[
-    "我自己忘了，他也沒再提",
-    "他來問進度，我才動",
+    "他來問進度我才動，或兩邊都沒再提",
     "我做到了，也跟他回報了",
     "下一次有事，他直接找我",
     "他把要緊的事交給我，或把我推薦給別人"]},
   {text:"你講了一個真實案例——誰做過、後來結果如何——",dim:"P",muscle:"P3",label:"專業肌肉｜讓他放心",opts:[
-    "他點頭，沒反應",
-    "他說「那很好啊」",
+    "他點頭說「那很好啊」，沒再往下",
     "他追問「那個人後來怎麼樣？」",
     "他問「他跟我情況像不像？」",
     "他說想認識那個人，或要看那份資料"]},
   {text:"這場對話結束前——",dim:"I",muscle:"I3",label:"推進肌肉｜讓他答應",opts:[
-    "「再聯絡」「有需要跟你說」，沒有下一步",
-    "他說有興趣，但時間要再看",
+    "他說有興趣，但時間要再看，沒有下一步",
     "他講了個大概：「下個月吧」「年後再說」",
     "他跟我講定日期時間，寫進行事曆",
     "他當場答應要準備什麼、要去跟誰說"]},
@@ -761,7 +756,7 @@ var CTX_MIS=[
 var CTX_TABS=["職場家人","一對一銷售","上台．帶團隊","自媒體 IP"];
 var ctxView=0;
 function renderCtx(){
-  var wk=getCombo(scores,muscleScores).wk,tc=DIMS[wk].textColor;
+  var wk=qCombo().wk,tc=DIMS[wk].textColor;
   document.getElementById("r-ctx-tabs").innerHTML=CTX_TABS.map(function(t,i){
     var on=(i===ctxView);
     return '<button type="button" onclick="setCtxView('+i+')" aria-pressed="'+on+'" style="font-family:inherit;cursor:pointer;'
@@ -826,6 +821,14 @@ function slRow(items,opt){
 }
 /* DORD／MORD／MUSCLES／EVAL_ANCHORS／dimFromMuscles／weakestMuscles／calcPotential／
    STRONG_PATH／COMBO_PATH／WEAK_DESC／getCombo／drawRadarSVG 全部來自 atpi-core.js，本檔不再自己留一份。 */
+/* 🔴 2026-11-27：本檔一律走 qCombo()，不要直接叫 getCombo()。
+   差別只有第三個參數 QUIZ_DIM_NORM（母體常模）——它只影響**最強兩維**怎麼排，
+   也就是甜蜜路徑那個六選一人設；最弱維（進館先練哪塊）維持絕對分數，老師 11-27 裁定
+   「收回，維持現狀」。理由寫在 atpi-core.js QUIZ_DIM_NORM 上方。
+   為什麼要常模：原始分直接比，T 這維母體平均本來就比 I 高 8.5 分，於是「T 是你的強項」
+   這句話對半數人都成立＝沒有資訊量。換成跟母體比（z 分數），排出來的才是他**相對擅長**的。
+   ⚠️ 健身房那邊照舊不帶這個參數（週測語意不同），所以 getCombo 的 norm 是選填。 */
+function qCombo(){ return getCombo(scores,muscleScores,QUIZ_DIM_NORM); }
 var INC_LABELS=["L1-0-60萬","L2-60-120萬","L3-120-300萬","L4-300-1000萬","L5-1000萬以上"];
 var GOAL_LABELS=["0-20萬","40-100萬","100-300萬","300萬以上"];
 /* INC_TITLES／INC_BEAT／INC_NEXT／STRONG_DESC 已刪（2026-09-05 文案掃）：
@@ -962,8 +965,11 @@ function calcScores(){
   muscleScores={};
   QS.forEach(function(q,i){
     if(ans[i]===undefined) return;
-    var v=ans[i]+1;                        // 選項 index 0–4 → 錨點 1–5
-    if(q.muscle) muscleScores[q.muscle]=v;
+    /* 2026-11-27 起 12 題是 4 選 1（併底兩階，見 QS 註解）。階→值不是 1/2/3/4：
+       合併掉的是舊①②，所以新底階取那兩階的中點 1.5，其餘三階的錨點值原封不動。
+       這樣已解鎖影響力的母體平均只飄 +3 分，<200 分的比例維持 19%，γ=0.4 不用重調。
+       ⚠️ 只套在 q.muscle 上；GOAL／CTX／SRC／INC 吃的是 index，不是這把尺。 */
+    if(q.muscle) muscleScores[q.muscle]=[1.5,3,4,5][ans[i]];
     else if(q.dim==="INC") incIdx=ans[i];
     else if(q.dim==="GOAL") goalIdx=ans[i];
     else if(q.dim==="SRC") srcIdx=ans[i];
@@ -1017,7 +1023,7 @@ function stageOf(idx){ return (idx>=2)?"opt":"run"; }   /* idx 0,1＝≤120萬 �
 var BS_EN={A:"ATTRACT",T:"TRUST",P:"PROFESSIONAL",I:"IMPACT"};
 var MAP_OPEN=false;
 function renderMuscleMap(){
-  var wk=getCombo(scores,muscleScores).wk;
+  var wk=qCombo().wk;
   var h=slRow(DORD.map(function(k){
       var pc=Math.min(scores[k],100);
       return {h:Math.round(24+pc/100*96),state:k===wk?"now":"past",dimKey:k,
@@ -1052,7 +1058,7 @@ function renderResult(){
   /* atpi-core.js：最弱／最強維判定與健身房同一套（sorted/combo 隨【果-4】下架不再用）。
      ⚠️ sk 與 wk 一定要取自同一次 getCombo——各自排序的話平手會往兩個方向倒，
      出現「最強是 A、最弱也是 A」。帶 muscleScores 進去＝平手用 12 格再比。 */
-  var g=getCombo(scores,muscleScores),wk=g.wk,sk=g.sk,sk2=g.sk2;
+  var g=qCombo(),wk=g.wk,sk=g.sk,sk2=g.sk2;
   var stage=stageOf(incIdx);   /* 跑通／優化：決定下半張卡走哪一套（見 stageOf 註解） */
   track("result_view",{weakest_dim:wk,persona:g.comboKey,stage:stage,potential:scores.potential});
 
@@ -1144,7 +1150,8 @@ function renderResult(){
      要差到 1.7 分才敢說「這塊真的比較弱」。
      解法不是加題（會拉長測驗），是**把平手講成平手**：差距 < 1 分就並列，讓他自己挑。
      三個好處：測量上誠實、不做假精準、他自己選的那塊承諾感更高。
-     （目前計分是整數，所以 <1 實際上就是同分；門檻寫成 1 是為了之後改小數計分也不用回來改。） */
+     （2026-11-27 起選項值是 1.5/3/4/5——相鄰兩階最小差距剛好是 1，所以 <1 仍然等於
+       「完全同分」，判定行為沒變。門檻寫成 1 是為了之後再改尺也不用回來動。） */
   var d=DIMS[focusDim];
   var wkMuscles=musclesOfDim(focusDim).slice().sort(function(a,b){return (muscleScores[a]||0)-(muscleScores[b]||0);});
   var lowest=muscleScores[wkMuscles[0]]||0;
@@ -1249,7 +1256,7 @@ async function saveToSheet(){
   document.getElementById("saving-msg").textContent="儲存中...";
   /* 主能力／副能力＝同一次排名的前兩名（舊版各自 reduce，平手時倒向 DORD 順序，
      跟結果頁畫面上顯示的型有機會不一致）。 */
-  var gg=getCombo(scores,muscleScores),sk=gg.sk,uk=gg.sk2;
+  var gg=qCombo(),sk=gg.sk,uk=gg.sk2;
   var ctxObj=(ctxIdx!==null&&ctxIdx!==undefined)?CTX_OPTS[ctxIdx]:null;
   /* 2026-09-05 CTX 單軸化：distance／rank 兩軸已收掉，欄位保留但一律送空字串（分頁欄名不動）。
      2026-09-07 CTX 改場景畫像後沒有 key 欄了，targetKeyMuscle 改存「最弱那塊大肌肉」（跟結果頁判讀同源）。 */
@@ -1332,7 +1339,7 @@ var SHARE_PRAISE={
   I:"他是那種聽完他說話，你會真的想動起來的人。"};
 async function shareQuiz(){
   track("cta_click",{cta_id:"share_quiz"});
-  var gs=getCombo(scores,muscleScores),sk=gs.sk,sk2=gs.sk2;
+  var gs=qCombo(),sk=gs.sk,sk2=gs.sk2;
   /* 2026-09-11 分享語言從「強項是哪塊肌肉」升級成「我是哪型」——身分才有轉發動力。
      2026-11-26 身分單位跟結果頁一起換成六種甜蜜路徑（六選一比四選一更值得截圖）。 */
   var typeName=gs.combo.persona;

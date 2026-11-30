@@ -292,7 +292,9 @@ function render(){
   DORD.forEach(function(k){ scores[k]=pctFromEval(d5[k]); });
   scores.potential=calcPotential(scores).unlocked;
 
-  var c=getCombo(scores,muscleScores), wk=c.wk, sk=c.sk;
+  /* 帶 QUIZ_DIM_NORM：完整報告的人設／強項要跟 index.html 的結果頁排出同一個答案，
+     少帶這個參數就會出現「結果頁說你最強是 A，報告說是 T」。理由見 atpi-core.js。 */
+  var c=getCombo(scores,muscleScores,QUIZ_DIM_NORM), wk=c.wk, sk=c.sk;
   /* sc= 收兩種寫法：索引（0–2，前端好給）或場景名（後端好給——Code.gs 手上只有
      試算表的 targetNeed 字串，不必再維護一份順序對照表，順序改了也不會錯位）。 */
   var sc=qs("sc"), scene=null;

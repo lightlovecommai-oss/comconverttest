@@ -253,12 +253,62 @@ function rankDimsWeakFirst(scores, muscleScores) {
   });
 }
 
+/* ── 母體常模：四維各自的平均與標準差（0–100 成數尺）──
+   🔴 2026-11-27 新增。用途**只有一個**：排甜蜜路徑的最強兩維。別拿去改顯示分數。
+
+   為什麼強項要跟母體比、弱項不要（老師 2026-11-27 兩題分別拍板）：
+     四維的難度天生不一樣——165 筆真實作答裡 T 平均 65 分、I 只有 56 分（差 9.4 分）。
+     ①**強項**問的是「我相對最突出哪兩塊」＝比較級，拿自己的 T 跟別人的 T 比才公平；
+       用原始分排，推進幾乎永遠擠不進前二，六個人設裡有三個形同虛設。
+     ②**弱項**問的是「先練哪塊收益最大」＝絕對級，相乘公式裡拉最低那塊收益最大，
+       而且門檻級聯（前面那關沒起來後面輪不到上場）本來就是絕對順序。
+       實測把常模加進弱項排序，最弱維會從 推進／吸引 領先變成 **信任居首**
+       （因為 T 母體平均最高、同分時最容易被判成相對落後）——跟課程順序 L1→A、L2→T
+       打架，所以老師裁定「收回，維持現狀」。
+   實測效果（165 筆跑過）：人設分布從 PT 29%／AT 24%／IP 18%／AP 12%／IT 12%／**AI 6%**
+     攤平成 IP 26%／AT 19%／PT 19%／AP 13%／IT 12%／**AI 11%**——最冷的人設不再形同虛設。
+
+   ⚠️ 數字出處＝165 筆真實引流測驗（`comconverttest/_tools/quiz-answers.csv` 裡 12 題
+      全部作答且都落在 1–5 的列；另有 23 列含 0＝舊寫入路徑的未作答，**必須排除**，
+      混進去會把四維平均一起拉低約 3.5 分）。
+      換算到 2026-11-27 的 4 選 1 尺（選項值 1.5/3/4/5）之後算的，
+      所以這是**從 5 選 1 的舊作答換算來的估計值**，等 4 選 1 真的收滿一批要重算。
+      重算方式：每維 3 小肌群平均 → pctFromEval → 取 mean/sd。
+   ⚠️ 只給引流測驗用。健身房週測是另一套語意（本週有無具體事例），別套這組常模。 */
+var QUIZ_DIM_NORM = {
+  A: { mean: 61.5, sd: 20.8 },
+  T: { mean: 65.0, sd: 18.9 },
+  P: { mean: 60.2, sd: 20.3 },
+  I: { mean: 55.6, sd: 19.1 }
+};
+
 /* ── 依分數找出強項組合 × 甜蜜路徑（各專案共用同一套判斷邏輯，不用各自重算）──
-   sorted 的方向不變（強 → 弱），呼叫端照舊。 */
-function getCombo(scores, muscleScores) {
+   sorted 的方向不變（強 → 弱），呼叫端照舊。
+
+   norm（選填）＝上面那種常模表。不給就是原本行為（健身房 dashboard／showcase 走這條）；
+   給了就改用「跟母體比」排最強兩維，引流測驗走這條。
+
+   ⚠️ wk 永遠來自絕對排序，sk/sk2 來自常模排序——兩個全序不同，所以**要防自相矛盾**：
+      有可能某一維絕對分最低、但相對母體反而最突出（例：四維 3.0/3.1/3.05/3.0，
+      推進絕對墊底卻 z 值最高）。底下 filter 掉 wk 再取前二，就不會出現
+      「你最強的是推進」跟「你先練推進」同時出現在同一張結果頁。 */
+function getCombo(scores, muscleScores, norm) {
   var weakFirst = rankDimsWeakFirst(scores, muscleScores);
   var sorted = weakFirst.slice().reverse();
-  var sk = sorted[0], sk2 = sorted[1], wk = weakFirst[0];
+  var wk = weakFirst[0];
+  var sk, sk2;
+  if (norm) {
+    var byNorm = DORD.filter(function(d) { return d !== wk; }).sort(function(a, b) {
+      var za = (scores[a] - norm[a].mean) / norm[a].sd;
+      var zb = (scores[b] - norm[b].mean) / norm[b].sd;
+      if (za !== zb) return zb - za;
+      return DORD.indexOf(a) - DORD.indexOf(b);
+    });
+    sk = byNorm[0]; sk2 = byNorm[1];
+    sorted = byNorm.concat([wk]);
+  } else {
+    sk = sorted[0]; sk2 = sorted[1];
+  }
   var comboKey = [sk, sk2].sort().join("");
   var combo = COMBO_PATH[comboKey] || COMBO_PATH[Object.keys(COMBO_PATH)[0]];
   return { sorted: sorted, sk: sk, sk2: sk2, wk: wk, comboKey: comboKey, combo: combo };
